@@ -42,6 +42,8 @@ button:disabled{opacity:.55;cursor:default}
 .prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
 .prog i.d{background:var(--ok)}.prog i.c{background:var(--acc)}
 .step{border-left:5px solid var(--pri);background:#f6f9ff;border-radius:12px;padding:12px 14px;margin:10px 0}
+.visual{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px;margin:10px 0;text-align:center}
+.visual img{width:100%;max-width:520px;height:auto}
 .step p{margin:6px 0;white-space:pre-line}
 .ex{background:#fff8e6;border-radius:10px;padding:8px 10px;margin-top:8px;white-space:pre-line}
 .mic{display:block;margin:14px auto 4px;width:118px;height:118px;border-radius:50%;background:var(--acc);font-size:16px;box-shadow:0 6px 18px rgba(255,138,61,.4)}
@@ -112,19 +114,28 @@ a{color:var(--pri)}
   <div id="planTags"></div>
   <h2 id="planTit"></h2>
   <p id="planRes" class="mut"></p>
-  <button class="wide" id="goClase">📘 Explicame el tema</button>
+  <button class="wide" id="goClase">📘 Explicame el tema (clase guiada)</button>
   <button class="wide" id="goEval">✏️ Evaluame (5 ejercicios)</button>
   <div id="planErr" class="err" hidden></div>
 </section>
 
-<!-- CLASE -->
+<!-- CLASE GUIADA -->
 <section class="card" id="clase" hidden>
   <div id="claseTags"></div>
-  <div id="claseBody"></div>
+  <div class="prog" id="lProg"></div>
+  <p class="mut" id="lTit"></p>
+  <div id="lBody"></div>
+  <div id="lSlot"></div>
+  <div id="lRes"></div>
   <div id="claseErr" class="err" hidden></div>
-  <div id="claseBtns" hidden>
+  <div id="lBtns" hidden>
+    <button class="wide" id="lNext" hidden></button>
     <button class="wide warn" id="noEntendi">😕 No entendí la explicación</button>
+    <button class="wide sec" id="lVolver" hidden>Volver al ejercicio</button>
+  </div>
+  <div id="lEnd" hidden>
     <button class="wide" id="claseSig"></button>
+    <button class="wide sec" id="lRepetir">Repetir la clase desde el principio</button>
   </div>
 </section>
 
@@ -137,16 +148,7 @@ a{color:var(--pri)}
     <button class="sec" id="evOir">🔊 Escuchar</button>
     <button class="warn" id="noEntiendo">🤔 No entiendo el tema</button>
   </div>
-  <div id="answer">
-    <button class="mic" id="mic" aria-label="Responder hablando">
-      <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
-      <span id="micTxt">Hablar</span>
-    </button>
-    <p class="center mut" id="micHint">Tocá, respondé y volvé a tocar.</p>
-    <p class="or">o escribí la respuesta</p>
-    <textarea id="txt" rows="2" placeholder="Tu respuesta"></textarea>
-    <button class="wide" id="enviar">Enviar respuesta</button>
-  </div>
+  <div id="evSlot"></div>
   <div id="evRes"></div>
   <div id="evErr" class="err" hidden></div>
   <div class="row" id="evNext" hidden>
@@ -161,12 +163,24 @@ a{color:var(--pri)}
   <p class="score" id="total"></p>
   <p id="finTxt"></p>
   <button class="wide" id="mas">Otros 5 ejercicios del mismo tema</button>
-  <button class="wide sec" id="finClase">Repasar la explicación</button>
+  <button class="wide sec" id="finClase">Repasar con la clase guiada</button>
   <button class="wide sec" id="nuevo">Empezar otro tema</button>
   <div id="finErr" class="err" hidden></div>
 </section>
 
 </main>
+<div id="holder" hidden>
+  <div id="answer">
+    <button class="mic" id="mic" aria-label="Responder hablando">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
+      <span id="micTxt">Hablar</span>
+    </button>
+    <p class="center mut" id="micHint">Tocá, respondé y volvé a tocar.</p>
+    <p class="or">o escribí la respuesta</p>
+    <textarea id="txt" rows="2" placeholder="Tu respuesta"></textarea>
+    <button class="wide" id="enviar">Enviar respuesta</button>
+  </div>
+</div>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -180,6 +194,13 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 let imgs = [];   // fotos en memoria [{mime,data,src}]
 let S = null;    // estado guardado: {name, ctx, lesson, ex}
 let rec = null, chunks = [], stream = null;
+let onAns = null, errBox = 'evErr';
+function placeAnswer(slot, errId, handler) {
+  stopRec(); $(slot).appendChild($('answer'));
+  $('answer').hidden = false; $('txt').value = ''; onAns = handler; errBox = errId;
+  $('micHint').textContent = 'Tocá, respondé y volvé a tocar.';
+}
+function stashAnswer() { $('holder').appendChild($('answer')); }
 
 function save() { if (S) store.set('estado', JSON.stringify(S)); }
 function show(id) {
@@ -395,52 +416,152 @@ $('goEval').onclick = async () => {
   finally { busy($('goEval'), false); }
 };
 
-/* ---------- Clase ---------- */
+/* ---------- Clase guiada ---------- */
+// S.lesson = {focus, from, title, concepts:[titles], i, step:{explain,example,visual,question,answer}, tries, redo, learned:[], done}
+const STEP_FMT = '"step":{"explain":"explanation of ONLY this concept, max 80 words, simple","example":"a concrete worked example or empty",' +
+  '"visual":"a simple SVG diagram that SHOWS this concept (or empty string if a picture does not help)","question":"ONE short question to check the student understood THIS concept, answerable in a few words out loud","answer":"expected answer"}';
+const SVG_RULES = 'Rules for "visual": a complete <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">...</svg> using only rect, circle, ellipse, line, polyline, polygon, path and text; ' +
+  'big clear shapes, bright friendly fills, text labels in Spanish (font-size 16 to 22, font-family sans-serif), white background, nothing outside the viewBox, no images, no scripts, no external links. Use single quotes for SVG attributes so the JSON stays valid. ' +
+  'Prefer diagrams that really show the idea: fraction bars, number lines, groups of objects, labelled parts, timelines, maps of relations, tables of words with icons.';
+
+function safeSvg(s) {
+  s = String(s || '').trim();
+  const a = s.indexOf('<svg'), b = s.lastIndexOf('</svg>');
+  if (a < 0 || b < a) return '';
+  s = s.slice(a, b + 6).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '');
+  if (!/xmlns=/.test(s)) s = s.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+}
+
 async function openLesson(o) {
-  // o: {from:'plan'|'ex'|'fin', focus?:string, retry?:bool}
-  const L = S.lesson && !o.retry && S.lesson.focus === (o.focus || '') ? S.lesson : null;
+  // o: {from:'plan'|'ex'|'fin', focus?:string, restart?:bool}
   show('clase'); err('claseErr');
   $('claseTags').innerHTML = tags(S.ctx);
-  $('claseBtns').hidden = true;
-  if (L && !o.retry) { S.lesson.from = o.from; drawLesson(); return; }
-  const attempt = o.retry ? (S.lesson.attempt || 1) + 1 : 1;
-  const prev = o.retry ? S.lesson.data : null;
-  $('claseBody').innerHTML = '<div class="wait"><span class="spin"></span>' + (o.retry ? 'Buscando otra forma de explicarlo...' : 'Preparando la clase...') + '</div>';
+  const L = S.lesson;
+  if (L && !o.restart && L.focus === (o.focus || '') && !L.done) { L.from = o.from; save(); return drawStep(); }
+  lessonWait('Preparando la clase...');
   try {
-    let p = ctxText() + 'Create a short lesson (a mini class) about this topic for this student. ';
-    if (o.focus) p += 'The student did not understand this exercise: "' + o.focus + '". Focus the lesson on exactly what is needed to solve that kind of exercise (do not give away the exact answer). ';
-    if (prev) p += 'This is attempt ' + attempt + '. The student did NOT understand the previous explanation, titled "' + prev.title + '" which used these steps: ' + prev.steps.map(s => s.title).join(' / ') + '. ' +
-      'Explain it in a completely DIFFERENT way: a new everyday analogy, simpler words, smaller steps, a very concrete worked example. ' + (attempt > 2 ? 'Make it even simpler, like for a younger child, one tiny idea per step. ' : '');
-    if (S.ctx.lang === 'en') p += 'This is an English class: explain in Spanish, with short English examples; mark each English example clearly. ';
-    p += 'Use 3 to 5 steps, each text at most 70 words. End with one quick check question the student can answer in their head. ' +
-      'JSON: {"title":"","steps":[{"title":"","text":"","example":"worked example or empty"}],"check":"quick question","checkAnswer":"its answer"}';
-    const r = await gemini([{ text: p }, ...(attempt === 1 && !o.focus ? photoParts() : [])]);
-    if (!Array.isArray(r.steps) || !r.steps.length) throw new Error('La clase vino vacía. Probá de nuevo.');
-    S.lesson = { data: r, attempt, focus: o.focus || '', from: o.from };
-    save(); drawLesson();
+    let p = ctxText() + 'Teach this topic with GUIDED LEARNING, like a great private tutor: one small concept at a time, show it with a picture, then ask a question and wait for the answer before moving on. ';
+    if (o.focus) p += 'The student did not understand this exercise: "' + o.focus + '". Build the path around exactly what is needed to solve that kind of exercise (do not give its answer). ';
+    if (S.ctx.lang === 'en') p += 'This is an English class: explain in Spanish, with short English examples; questions may ask the student to say something in English. ';
+    p += 'First plan a learning path of 3 to 5 small concepts that build on each other, from what the student already knows to the goal. Then write the first concept. ' + SVG_RULES +
+      ' JSON: {"title":"lesson title in Spanish","concepts":["short title of concept 1","..."],' + STEP_FMT + '}';
+    const r = await gemini([{ text: p }, ...(!o.focus ? photoParts() : [])]);
+    if (!Array.isArray(r.concepts) || !r.concepts.length || !r.step) throw new Error('La clase vino incompleta. Probá de nuevo.');
+    S.lesson = { focus: o.focus || '', from: o.from, title: r.title || S.ctx.topic, concepts: r.concepts.slice(0, 5), i: 0, step: r.step, tries: 0, redo: 0, learned: [], done: false };
+    save(); drawStep();
+  } catch (e) { lessonFail(e); }
+}
+function lessonWait(msg) {
+  $('lBody').innerHTML = '<div class="wait"><span class="spin"></span>' + esc(msg) + '</div>';
+  stashAnswer();
+  $('lRes').innerHTML = ''; $('lBtns').hidden = true; $('lEnd').hidden = true; $('lProg').innerHTML = ''; $('lTit').textContent = '';
+}
+function lessonFail(e) {
+  $('lBody').innerHTML = ''; err('claseErr', e.message);
+  $('lBtns').hidden = !S.lesson; $('lNext').hidden = true;
+  if (S.lesson) { $('lNext').hidden = false; $('lNext').textContent = 'Reintentar'; $('lNext').onclick = () => drawStep(); }
+}
+function drawStep() {
+  const L = S.lesson, st = L.step;
+  err('claseErr'); $('lEnd').hidden = true; $('lRes').innerHTML = '';
+  $('lProg').innerHTML = L.concepts.map((_, k) => '<i class="' + (k < L.i ? 'd' : k === L.i ? 'c' : '') + '"></i>').join('');
+  $('lTit').textContent = L.title + ' · paso ' + (L.i + 1) + ' de ' + L.concepts.length;
+  const svg = safeSvg(st.visual);
+  $('lBody').innerHTML =
+    '<h2>' + esc(L.concepts[L.i]) + '</h2>' +
+    (L.redo ? '<p class="mut">Te lo cuento de otra manera (' + (L.redo + 1) + '.ª explicación)</p>' : '') +
+    '<div class="step"><p>' + esc(st.explain) + '</p>' + (st.example ? '<div class="ex"><b>Ejemplo:</b> ' + esc(st.example) + '</div>' : '') + '</div>' +
+    (svg ? '<div class="visual"><img alt="Dibujo que muestra la idea" src="' + svg + '" onerror="this.parentNode.remove()"></div>' : '') +
+    '<div class="step" style="border-color:var(--acc)"><h3>Tu turno</h3><p class="big" style="font-size:20px">' + esc(st.question) + '</p>' +
+    '<div class="row"><button class="sec" id="lOir">🔊 Escuchar</button></div></div>';
+  $('lOir').onclick = () => speak(st.explain + (st.example ? '. Por ejemplo: ' + st.example : '') + '. Ahora te pregunto: ' + st.question, 'es');
+  placeAnswer('lSlot', 'claseErr', answerStep);
+  $('lBtns').hidden = false; $('lNext').hidden = true; $('noEntendi').hidden = false;
+  $('lVolver').hidden = L.from !== 'ex';
+  speak(st.explain + '. Ahora te pregunto: ' + st.question, 'es');
+}
+async function answerStep(ans) {
+  const L = S.lesson, st = L.step;
+  $('answer').hidden = true; $('noEntendi').hidden = true;
+  $('lRes').innerHTML = '<div class="wait"><span class="spin"></span>Escuchando tu respuesta...</div>';
+  L.tries++;
+  let p = ctxText() + 'Guided lesson. Current concept: "' + L.concepts[L.i] + '". Explanation given: "' + st.explain + '". ' +
+    'Question asked: "' + st.question + '". Expected answer: "' + st.answer + '". This is try number ' + L.tries + '. ';
+  p += ans.audio ? 'The student answered out loud in the attached audio; transcribe it. ' : 'The student typed: "' + ans.text + '". ';
+  p += 'Decide if the student understood (equivalent or approximately right answers count; be generous with young children). ' +
+    'If right: praise specifically and add one sentence that reinforces the idea. ' +
+    'If wrong and try number is 1: say kindly what is off and give a HINT that helps them think, WITHOUT giving the answer. ' +
+    'If wrong and try number is 2 or more: kindly explain the right answer step by step. ' +
+    'JSON: {"heard":"","correct":true|false,"feedback":"1-3 short sentences in Spanish with vos","hint":"hint or empty","reveal":"explanation of the right answer or empty"}';
+  const parts = [{ text: p }];
+  if (ans.audio) parts.push({ inline_data: { mime_type: 'audio/wav', data: ans.audio } });
+  try {
+    const r = await gemini(parts);
+    const ok = !!r.correct;
+    $('lRes').innerHTML = '<div class="res ' + (ok ? 'ok' : 'bad') + '">' +
+      '<div class="score">' + (ok ? '⭐ ¡Bien!' : 'Casi...') + '</div>' +
+      (r.heard ? '<p class="mut">Tu respuesta: “' + esc(r.heard) + '”</p>' : '') +
+      (r.feedback ? '<p>' + esc(r.feedback) + '</p>' : '') +
+      (!ok && r.hint && L.tries < 2 ? '<p><b>Pista:</b> ' + esc(r.hint) + '</p>' : '') +
+      (!ok && r.reveal && L.tries >= 2 ? '<p><b>La respuesta:</b> ' + esc(r.reveal) + '</p>' : '') + '</div>';
+    speak((r.feedback || '') + (!ok && L.tries < 2 && r.hint ? ' Pista: ' + r.hint : '') + (!ok && L.tries >= 2 && r.reveal ? ' ' + r.reveal : ''), 'es');
+    $('noEntendi').hidden = false;
+    if (!ok && L.tries < 2) {
+      $('answer').hidden = false; $('txt').value = ''; $('micHint').textContent = 'Probá de nuevo: tocá y respondé.';
+    } else {
+      $('lNext').hidden = false;
+      $('lNext').textContent = L.i + 1 < L.concepts.length ? 'Siguiente paso ➜' : 'Terminar la clase ➜';
+      $('lNext').onclick = nextStep;
+    }
+    save();
   } catch (e) {
-    $('claseBody').innerHTML = ''; err('claseErr', e.message);
-    $('claseBtns').hidden = !S.lesson;
+    $('lRes').innerHTML = ''; err('claseErr', e.message); $('answer').hidden = false; $('noEntendi').hidden = false;
   }
 }
-function drawLesson() {
-  const d = S.lesson.data;
-  $('claseBody').innerHTML =
-    (S.lesson.attempt > 1 ? '<p class="mut">Explicación n.º ' + S.lesson.attempt + ', contada de otra manera</p>' : '') +
-    '<h2>' + esc(d.title) + '</h2>' +
-    d.steps.map((s, i) => '<div class="step"><h3>' + (i + 1) + '. ' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p>' +
-      (s.example ? '<div class="ex"><b>Ejemplo:</b> ' + esc(s.example) + '</div>' : '') +
-      '<div class="row" style="margin-top:8px"><button class="sec" data-i="' + i + '">🔊 Escuchar</button></div></div>').join('') +
-    (d.check ? '<div class="step" style="border-color:var(--acc)"><h3>Pensalo un momento</h3><p>' + esc(d.check) + '</p>' +
-      '<details><summary>Ver la respuesta</summary><p>' + esc(d.checkAnswer) + '</p></details></div>' : '');
-  for (const b of $('claseBody').querySelectorAll('button[data-i]')) b.onclick = () => {
-    const s = d.steps[+b.dataset.i]; speak(s.title + '. ' + s.text + (s.example ? '. Por ejemplo: ' + s.example : ''), 'es');
-  };
-  const f = S.lesson.from;
-  $('claseSig').textContent = f === 'ex' ? 'Entendí, volver al ejercicio ➜' : 'Entendí, quiero practicar ➜';
-  $('claseBtns').hidden = false;
+async function nextStep() {
+  const L = S.lesson;
+  speechSynthesis.cancel();
+  L.learned.push(L.concepts[L.i] + ': ' + L.step.explain);
+  if (L.i + 1 >= L.concepts.length) return endLesson();
+  lessonWait('Preparando el paso ' + (L.i + 2) + '...');
+  try { L.step = await fetchStep(L.i + 1, false); L.i++; L.tries = 0; L.redo = 0; save(); drawStep(); }
+  catch (e) { lessonFail(e); }
 }
-$('noEntendi').onclick = () => openLesson({ from: S.lesson.from, focus: S.lesson.focus, retry: true });
+async function fetchStep(k, redo) {
+  const L = S.lesson;
+  let p = ctxText() + 'Guided lesson "' + L.title + '". Learning path: ' + L.concepts.map((c, n) => (n + 1) + '. ' + c).join(' / ') + '. ';
+  if (L.learned.length) p += 'Already learned: ' + L.learned.join(' | ') + '. ';
+  if (L.focus) p += 'The goal is to be able to solve: "' + L.focus + '". ';
+  if (redo) p += 'The student did NOT understand this explanation of concept ' + (k + 1) + ': "' + L.step.explain + '". Explain it in a completely DIFFERENT way: simpler words, a different everyday analogy, smaller idea, and a different, clearer picture. ' +
+    (L.redo >= 2 ? 'Make it much simpler, as for a younger child. ' : '') + 'Also ask an easier question. ';
+  else p += 'Now teach concept ' + (k + 1) + ': "' + L.concepts[k] + '", connecting it with the previous one. ';
+  if (S.ctx.lang === 'en') p += 'English class: explain in Spanish with short English examples. ';
+  p += SVG_RULES + ' JSON: {' + STEP_FMT + '}';
+  const r = await gemini([{ text: p }]);
+  if (!r.step || !r.step.explain) throw new Error('El paso vino incompleto. Probá de nuevo.');
+  return r.step;
+}
+$('noEntendi').onclick = async () => {
+  const L = S.lesson; if (!L) return;
+  speechSynthesis.cancel(); stopRec();
+  lessonWait('Buscando otra forma de explicarlo...');
+  try { L.step = await fetchStep(L.i, true); L.redo++; L.tries = 0; save(); drawStep(); }
+  catch (e) { lessonFail(e); }
+};
+function endLesson() {
+  const L = S.lesson; L.done = true; save();
+  $('lProg').innerHTML = L.concepts.map(() => '<i class="d"></i>').join('');
+  $('lTit').textContent = L.title;
+  $('lBody').innerHTML = '<h2>¡Terminaste la clase! 🎉</h2><p>Repasamos:</p>' +
+    L.concepts.map((c, n) => '<div class="step"><h3>' + (n + 1) + '. ' + esc(c) + '</h3></div>').join('');
+  stashAnswer(); $('lRes').innerHTML = '';
+  $('lBtns').hidden = true; $('lEnd').hidden = false;
+  $('claseSig').textContent = L.from === 'ex' ? 'Volver al ejercicio ➜' : 'Ahora a practicar ➜';
+  speak('¡Terminaste la clase! Muy bien.', 'es');
+}
+$('lRepetir').onclick = () => openLesson({ from: S.lesson.from, focus: S.lesson.focus, restart: true });
+$('lVolver').onclick = () => { speechSynthesis.cancel(); stopRec(); startEx(); };
 $('claseSig').onclick = async () => {
   speechSynthesis.cancel();
   if (S.ex && S.ex.items && S.ex.idx < S.ex.items.length) return startEx();
@@ -470,7 +591,7 @@ function startEx() {
   $('evTit').textContent = S.ctx.subject + ' · ' + S.ctx.topic + ' · ejercicio ' + (E.idx + 1) + ' de ' + E.items.length;
   $('evQ').textContent = it.q;
   $('evRes').innerHTML = ''; err('evErr'); $('txt').value = '';
-  $('answer').hidden = false; $('evNext').hidden = true; $('noEntiendo').hidden = false;
+  placeAnswer('evSlot', 'evErr', evaluate); $('evNext').hidden = true; $('noEntiendo').hidden = false;
   speak(it.q, it.lang);
 }
 $('evOir').onclick = () => { const it = S.ex.items[S.ex.idx]; speak(it.q, it.lang); };
@@ -479,13 +600,14 @@ $('noEntiendo').onclick = () => { stopRec(); openLesson({ from: 'ex', focus: S.e
 function stopRec() {
   if (rec && rec.state === 'recording') { rec.onstop = null; rec.stop(); }
   if (stream) stream.getTracks().forEach(t => t.stop());
+  if (!$('mic')) return;
   $('mic').classList.remove('rec'); $('micTxt').textContent = 'Hablar';
 }
 $('mic').onclick = async () => {
   if (rec && rec.state === 'recording') { rec.stop(); return; }
-  err('evErr'); speechSynthesis.cancel();
+  err(errBox); speechSynthesis.cancel();
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) { return err('evErr', 'No hay permiso para el micrófono. Habilitalo en el navegador o escribí la respuesta.'); }
+  catch (e) { return err(errBox, 'No hay permiso para el micrófono. Habilitalo en el navegador o escribí la respuesta.'); }
   chunks = [];
   rec = new MediaRecorder(stream);
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -494,8 +616,8 @@ $('mic').onclick = async () => {
     $('mic').classList.remove('rec'); $('micTxt').textContent = 'Hablar';
     $('micHint').textContent = 'Tocá, respondé y volvé a tocar.';
     const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
-    if (blob.size < 2000) return err('evErr', 'No se escuchó nada. Probá de nuevo, más cerca del teléfono.');
-    try { evaluate({ audio: await toWav(blob) }); } catch (e) { err('evErr', 'No se pudo procesar el audio. Probá escribiendo la respuesta.'); }
+    if (blob.size < 2000) return err(errBox, 'No se escuchó nada. Probá de nuevo, más cerca del teléfono.');
+    try { onAns && onAns({ audio: await toWav(blob) }); } catch (e) { err(errBox, 'No se pudo procesar el audio. Probá escribiendo la respuesta.'); }
   };
   rec.start();
   $('mic').classList.add('rec'); $('micTxt').textContent = 'Listo';
@@ -504,8 +626,8 @@ $('mic').onclick = async () => {
 };
 $('enviar').onclick = () => {
   const t = $('txt').value.trim();
-  if (!t) return err('evErr', 'Escribí la respuesta o respondé hablando.');
-  err('evErr'); evaluate({ text: t });
+  if (!t) return err(errBox, 'Escribí la respuesta o respondé hablando.');
+  err(errBox); onAns && onAns({ text: t });
 };
 
 async function toWav(blob) {
@@ -579,7 +701,7 @@ $('mas').onclick = async () => {
   try { await makeExercises(S.ex.items.map(x => x.q)); startEx(); } catch (e) { err('finErr', e.message); }
   finally { busy($('mas'), false); }
 };
-$('finClase').onclick = () => openLesson({ from: 'fin' });
+$('finClase').onclick = () => openLesson({ from: 'fin', restart: true });
 $('nuevo').onclick = () => { store.del('estado'); S = null; imgs = []; $('tema').value = ''; goHome(); };
 
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
