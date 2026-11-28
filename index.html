@@ -18,7 +18,7 @@ main{max-width:640px;margin:-10px auto 0;padding:0 14px 40px}
 .card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(20,40,90,.08)}
 h2{font:600 20px/1.2 Fredoka,sans-serif;margin:0 0 10px}
 label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
-input[type=text],input[type=password],select{width:100%;font:16px Nunito,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=text],input[type=password],select,textarea{width:100%;font:16px Nunito,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 input:focus,select:focus,button:focus-visible{outline:3px solid #9dbcf0;outline-offset:1px}
 button{font:700 17px Nunito,sans-serif;border:0;border-radius:14px;padding:13px 18px;min-height:48px;background:var(--pri);color:#fff;cursor:pointer}
 button.sec{background:#e6edf9;color:var(--pri)}
@@ -71,12 +71,12 @@ a{color:var(--pri)}
 <!-- CREAR ACTIVIDAD -->
 <section class="card" id="setup" hidden>
   <h2>Nueva actividad</h2>
-  <label>Foto de la carpeta</label>
+  <label>Foto de la carpeta (opcional)</label>
   <div class="foto" id="fotoBox" role="button" tabindex="0">Tocá para sacar o elegir una foto</div>
   <input type="file" id="foto" accept="image/*" capture="environment" hidden>
-  <div class="row">
-    <div><label for="tema">Tema (opcional)</label><input type="text" id="tema" placeholder="Ej: animals, my family"></div>
-  </div>
+  <label for="tema">Temas de la actividad</label>
+  <textarea id="tema" rows="3" placeholder="Escribí uno o varios temas. Ej: animals, verb to be, my family, the time"></textarea>
+  <p class="mut">Podés usar la foto, los temas o las dos cosas juntas.</p>
   <div class="row">
     <div><label for="cant">Preguntas</label>
       <select id="cant"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></div>
@@ -125,7 +125,7 @@ a{color:var(--pri)}
 <script>
 {
 const $ = id => document.getElementById(id);
-const MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite'];
+const MODELS = ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -177,7 +177,7 @@ async function gemini(parts) {
     if (r.status === 400 && /api key/i.test(msg)) throw new Error('La clave de Gemini no es válida. Revisala en Ajustes.');
     if (r.status === 403) throw new Error('La clave no tiene permiso para Gemini. Sacá una nueva en AI Studio.');
     if (r.status === 429) { last = 'Se llegó al límite gratuito por un rato. Esperá un minuto y probá de nuevo.'; continue; }
-    if (r.status === 404 || r.status === 400) { last = msg; continue; }
+    if (r.status === 404 || r.status === 400) { last = msg; if (store.get('gmodel') === m) store.del('gmodel'); continue; }
     last = msg;
   }
   throw new Error(last);
@@ -230,7 +230,7 @@ async function crear(prev) {
   let p = 'You are a warm English teacher for a Spanish-speaking girl from Argentina called Virginia. ';
   p += prev ? 'Earlier questions were: ' + prev.questions.map(x => x.q).join(' | ') + '. Make ' + n + ' NEW different questions on the same topic and vocabulary. '
             : (img ? 'Look at the attached photo of her school English folder. Find the topic, vocabulary and grammar she is studying and base the activity on it. ' : '') +
-              (tema ? 'Topic: ' + tema + '. ' : '') + 'Make ' + n + ' questions. ';
+              (tema ? 'Topics to practice (mix them across the questions): ' + tema + '. ' : '') + 'Make ' + n + ' questions. ';
   p += 'Level: ' + LV[level] + '. Each question must be answered OUT LOUD in one short sentence (no multiple choice, no writing, no pointing at pictures). Mix question types: personal questions, "say it in English" prompts written in Spanish, completing a sentence, using a word from the folder. ' +
        'Write each "q" so it can be read aloud. ' +
        'Reply ONLY JSON: {"title":"short activity title in Spanish","topic":"topic in English","questions":[{"q":"the question","a":"one correct model answer in English"}]}';
