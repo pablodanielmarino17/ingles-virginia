@@ -3,75 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1f5fbf">
+<meta name="theme-color" content="#2f5bff">
 <title>Aprendo en casa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f7ff;--card:#fff;--ink:#16223a;--mut:#5b6b88;--pri:#1f5fbf;--acc:#ff8a3d;--ok:#1f9d63;--bad:#d64545;--line:#d9e2f2;--soft:#e6edf9}
+/*
+VOICE: alegre y cálido, como una mesa de estudio en casa; para chicos y grandes.
+IDEA: el cuaderno de la escuela: hojas rayadas con margen rojo, un pizarrón verde para las preguntas, stickers de estrella.
+PICTURE: ilustración de cuaderno abierto, lápiz y estrellas en el inicio; el pizarrón con la pregunta es la pieza central al practicar.
+COLOUR and TYPE: azul cuaderno #2f5bff, amarillo resaltador #ffc83d, coral #ff6b5b, verde pizarrón #1f4d3a sobre papel crema; Fredoka para títulos, Nunito para leer.
+LAYOUT: una columna cómoda para el celular, tarjetas como hojas, botones grandes y gorditos.
+*/
+:root{--paper:#fff8ec;--card:#fff;--ink:#1d1b3a;--mut:#6a6788;--pri:#2f5bff;--priD:#1c3ccc;--yel:#ffc83d;--yelD:#e0a400;--cor:#ff6b5b;--corD:#d94a3b;--ok:#20b486;--okD:#13875f;--board:#1f4d3a;--line:#e3e0f2;--soft:#eef2ff;--rule:#cfdcff;--margin:#ff9c94}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
-header{background:var(--pri);color:#fff;padding:18px 16px 22px}
-header .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:10px}
-header h1{font:600 26px/1.1 Fredoka,sans-serif;margin:0;flex:1}
-header button{background:rgba(255,255,255,.18);min-height:40px;padding:8px 12px;font-size:15px}
-main{max-width:680px;margin:-10px auto 0;padding:0 14px 40px}
-.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(20,40,90,.08)}
-h2{font:600 21px/1.2 Fredoka,sans-serif;margin:0 0 10px}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+  background:var(--paper) radial-gradient(#f1e3c6 1.2px,transparent 1.4px) 0 0/22px 22px}
+header{background:var(--pri);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 0 var(--priD)}
+header .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 14px}
+header h1{font:600 24px/1.1 Fredoka,sans-serif;margin:0;flex:1;display:flex;align-items:center;gap:8px;letter-spacing:.2px}
+header h1 svg{width:30px;height:30px;flex:none}
+header button{background:rgba(255,255,255,.16);box-shadow:none;min-height:42px;padding:8px 12px;font-size:15px;border:2px solid rgba(255,255,255,.35)}
+header button:active{transform:none}
+main{max-width:720px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border-radius:26px;padding:22px 18px;margin-bottom:16px;box-shadow:0 2px 0 #efe6d2,0 14px 34px rgba(60,40,10,.09);animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2{font:600 24px/1.15 Fredoka,sans-serif;margin:0 0 10px}
 h3{font:600 18px/1.25 Fredoka,sans-serif;margin:0 0 6px}
-label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
-input[type=text],input[type=password],select,textarea{width:100%;font:16px Nunito,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+label{display:block;font:600 16px Fredoka,sans-serif;margin:18px 0 8px;color:var(--ink)}
+input[type=text],input[type=password],select,textarea{width:100%;font:17px Nunito,sans-serif;padding:13px 14px;border:2px solid var(--line);border-radius:16px;background:#fcfbff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 textarea{resize:vertical}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #9dbcf0;outline-offset:1px}
-button{font:700 17px Nunito,sans-serif;border:0;border-radius:14px;padding:12px 16px;min-height:48px;background:var(--pri);color:#fff;cursor:pointer}
-button.sec{background:var(--soft);color:var(--pri)}
-button.warn{background:#fff1e6;color:#b3541a}
-button.wide{width:100%;margin-top:12px}
-button:disabled{opacity:.55;cursor:default}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px #d9e2ff}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button{font:700 17px Nunito,sans-serif;border:0;border-radius:18px;padding:13px 18px;min-height:52px;background:var(--pri);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--priD);transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--priD)}
+button.sec{background:#fff;color:var(--pri);border:2px solid #d5ddff;box-shadow:0 4px 0 #d5ddff}
+button.sec:active{box-shadow:0 1px 0 #d5ddff}
+button.warn{background:#fff3c9;color:#7a5600;box-shadow:0 4px 0 #f0d27a}
+button.wide{width:100%;margin-top:14px}
+button:disabled{opacity:.6;cursor:default;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .row>*{flex:1 1 150px}
-.mut{color:var(--mut);font-size:14px}
-.clr{position:relative}.clr input,.clr textarea{padding-right:46px}
-.x{position:absolute;top:6px;right:6px;min-height:0;width:34px;height:34px;padding:0;border-radius:50%;background:var(--soft);color:var(--mut);font-size:16px}
-.lblrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.lblrow label{margin-bottom:6px}
-.lnk{background:none;color:var(--bad);min-height:36px;padding:4px 6px;font-size:15px}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.thumbs div{position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;background:var(--soft)}
-.thumbs img{width:100%;height:100%;object-fit:cover}
-.thumbs button{position:absolute;top:3px;right:3px;min-height:0;width:28px;height:28px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);font-size:14px}
-.empty{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);font-size:15px}
-.tag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px;margin:0 6px 6px 0}
-.big{font:600 24px/1.25 Fredoka,sans-serif;margin:6px 0 12px;white-space:pre-line}
-.prog{display:flex;gap:5px;margin-bottom:10px}
-.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
-.prog i.d{background:var(--ok)}.prog i.c{background:var(--acc)}
-.step{border-left:5px solid var(--pri);background:#f6f9ff;border-radius:12px;padding:12px 14px;margin:10px 0}
-.visual{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px;margin:10px 0;text-align:center}
+.mut{color:var(--mut);font-size:15px}
+a{color:var(--pri);font-weight:700}
+
+/* Inicio */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;margin:-6px -4px 6px}
+.hero h2{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0}
+.hero p{margin:8px 0 0;color:var(--mut)}
+.hero svg{width:100%;height:auto}
+@media(max-width:380px){.hero{grid-template-columns:minmax(0,1fr) 110px}}
+.clr{position:relative}.clr input,.clr textarea{padding-right:50px}
+.x{position:absolute;top:8px;right:8px;min-height:0;width:34px;height:34px;padding:0;border-radius:50%;background:var(--soft);color:var(--mut);font-size:15px;box-shadow:none;border:0}
+.lblrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lnk{background:none;color:var(--corD);min-height:36px;padding:4px 6px;font-size:15px;box-shadow:none}
+.thumbs{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.thumbs div{position:relative;width:92px;height:104px;background:#fff;padding:6px 6px 18px;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.thumbs div:nth-child(odd){transform:rotate(-3deg)}.thumbs div:nth-child(even){transform:rotate(2.5deg)}
+.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.thumbs button{position:absolute;top:-8px;right:-8px;min-height:0;width:30px;height:30px;padding:0;border-radius:50%;background:var(--cor);font-size:13px;box-shadow:0 2px 0 var(--corD)}
+.empty{flex:1;border:2px dashed #e6dcc4;border-radius:16px;padding:16px;text-align:center;color:var(--mut);font-size:15px;background:#fffdf7}
+
+/* Plan */
+.tag{display:inline-block;background:#fff3c9;color:#6b4c00;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;margin:0 6px 6px 0}
+.tag+.tag{background:var(--soft);color:var(--pri)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:18px 16px;min-height:150px;border-radius:22px;font:600 20px/1.15 Fredoka,sans-serif}
+.tile small{font:600 14px/1.35 Nunito,sans-serif;opacity:.9}
+.tile svg{width:46px;height:46px}
+.tile.t1{background:var(--pri)}
+.tile.t2{background:var(--cor);box-shadow:0 4px 0 var(--corD)}
+.tile.t2:active{box-shadow:0 1px 0 var(--corD)}
+
+/* Pizarrón y cuaderno */
+.prog{display:flex;gap:6px;margin-bottom:12px}
+.prog i{flex:1;height:12px;border-radius:6px;background:#efeaf9;position:relative}
+.prog i.d{background:var(--ok)}
+.prog i.c{background:var(--yel);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 4px #ffe9a8}}
+.board{background:var(--board);color:#f4fbf6;border-radius:18px;padding:22px 18px;margin:8px 0 14px;font:500 clamp(21px,5.4vw,26px)/1.3 Fredoka,sans-serif;white-space:pre-line;
+  border:8px solid #a8774a;box-shadow:inset 0 0 40px rgba(0,0,0,.25),0 6px 0 #7d5531;position:relative}
+.board::after{content:"";position:absolute;right:16px;bottom:-8px;width:46px;height:8px;border-radius:3px;background:#f7f7f2;box-shadow:-60px 0 0 #ffd4d0}
+.step{position:relative;border-radius:16px;padding:14px 16px 14px 34px;margin:12px 0;background:#fff repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 30px);border:1px solid #e8eefc;line-height:30px}
+.step::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;background:var(--margin)}
+.step h3{line-height:1.3;color:var(--pri)}
+.step p{margin:4px 0;white-space:pre-line}
+.step.q{background:#fffaf0;border-color:#ffe3a3}
+.step.q::before{background:var(--yel)}
+.ex{background:#fff3c9;border-radius:10px;padding:6px 12px;margin-top:8px;white-space:pre-line;line-height:1.5;transform:rotate(-.4deg)}
+.visual{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;margin:12px 0;text-align:center;box-shadow:0 4px 0 var(--line)}
 .visual img{width:100%;max-width:520px;height:auto}
-.step p{margin:6px 0;white-space:pre-line}
-.ex{background:#fff8e6;border-radius:10px;padding:8px 10px;margin-top:8px;white-space:pre-line}
-.mic{display:block;margin:14px auto 4px;width:118px;height:118px;border-radius:50%;background:var(--acc);font-size:16px;box-shadow:0 6px 18px rgba(255,138,61,.4)}
-.mic.rec{background:var(--bad);animation:pulse 1.2s infinite}
-@keyframes pulse{50%{transform:scale(1.06)}}
-.mic svg{width:42px;height:42px;display:block;margin:0 auto 2px}
+.big{font:600 22px/1.3 Fredoka,sans-serif;margin:6px 0 12px;white-space:pre-line}
+
+/* Micrófono */
+.mic{display:block;margin:18px auto 6px;width:126px;height:126px;border-radius:50%;background:var(--cor);font-size:16px;box-shadow:0 6px 0 var(--corD),0 12px 26px rgba(255,107,91,.35);position:relative}
+.mic:active{box-shadow:0 2px 0 var(--corD)}
+.mic svg{width:44px;height:44px;display:block;margin:0 auto 2px}
+.mic.rec{background:#e5384f;box-shadow:0 6px 0 #a91f33}
+.mic.rec::before,.mic.rec::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:4px solid #ff8a99;animation:ring 1.4s ease-out infinite}
+.mic.rec::after{animation-delay:.7s}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.45);opacity:0}}
 .center{text-align:center}
-.or{text-align:center;color:var(--mut);font-size:14px;margin:8px 0}
-.res{border-radius:14px;padding:14px;margin-top:14px;background:#f1f6ff;border-left:6px solid var(--pri)}
-.res.ok{border-color:var(--ok);background:#eefaf4}.res.bad{border-color:var(--acc);background:#fff5ee}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin:14px 0 10px}
+.or::before,.or::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+
+/* Devolución */
+.res{border-radius:20px;padding:16px;margin-top:16px;background:var(--soft);border:2px solid #d5ddff;animation:pop .35s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.res.ok{background:#e6f8f0;border-color:#a6e6cb}
+.res.bad{background:#fff6dc;border-color:#ffe08a}
 .res p{margin:6px 0;white-space:pre-line}
-.score{font:600 22px Fredoka,sans-serif}
-.err{background:#fdecec;color:#8a1f1f;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:15px}
-.wait{text-align:center;color:var(--mut);padding:18px 0}
+.score{font:600 26px Fredoka,sans-serif}
+.res.ok .score{color:var(--okD)}.res.bad .score{color:#a06d00}
+.err{background:#ffe9e6;color:#8a1f1f;border-radius:14px;padding:11px 14px;margin-top:14px;font-size:15px;border:2px solid #ffc7bf}
+.wait{text-align:center;color:var(--mut);padding:26px 0;font-weight:700}
+.dots{display:inline-flex;gap:6px;margin-right:10px;vertical-align:middle}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--pri);animation:hop 1s infinite}
+.dots i:nth-child(2){background:var(--yel);animation-delay:.15s}.dots i:nth-child(3){background:var(--cor);animation-delay:.3s}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-8px)}}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.mic.rec,.spin{animation:none}}
-details summary{cursor:pointer;font-weight:700;color:var(--pri)}
-a{color:var(--pri)}
+
+/* Final */
+.trophy{width:150px;height:auto;display:block;margin:0 auto 6px}
+.stars{font-size:38px;letter-spacing:6px;margin:6px 0}
+.stars span{display:inline-block;animation:pop .4s cubic-bezier(.2,1.6,.4,1) both;filter:grayscale(1);opacity:.35}
+.stars span.on{filter:none;opacity:1}
+details summary{cursor:pointer;font-weight:800;color:var(--pri)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:20;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><div class="in"><h1>Aprendo en casa</h1><button id="mute" aria-label="Silenciar la voz en esta pantalla">🔊</button><button id="inicio" hidden>Inicio</button></div></header>
+<header><div class="in"><h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="20" height="25" rx="3" fill="#fff"/><path d="M9 11h12M9 16h12M9 21h8" stroke="#2f5bff" stroke-width="2" stroke-linecap="round"/><path d="M8 4v25" stroke="#ff6b5b" stroke-width="2"/><path d="M27 3l3 3-9 9-4 1 1-4z" fill="#ffc83d" stroke="#1c3ccc" stroke-width="1.2" stroke-linejoin="round"/></svg>Aprendo en casa</h1><button id="mute" aria-label="Silenciar la voz en esta pantalla">🔊</button><button id="inicio" hidden>Inicio</button></div></header>
 <main>
 
 <!-- CLAVE -->
@@ -86,7 +153,20 @@ a{color:var(--pri)}
 
 <!-- INICIO -->
 <section class="card" id="home" hidden>
-  <h2>¿Qué estudiamos hoy?</h2>
+  <div class="hero">
+    <div><h2 id="hola">¿Qué estudiamos hoy?</h2><p>Sacale una foto a la carpeta o contame el tema, y lo aprendemos juntos.</p></div>
+    <svg viewBox="0 0 160 140" aria-hidden="true">
+      <ellipse cx="80" cy="128" rx="62" ry="8" fill="#f1e3c6"/>
+      <path d="M18 34 Q50 24 80 36 L80 120 Q50 108 18 118 Z" fill="#fff" stroke="#2f5bff" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M142 34 Q110 24 80 36 L80 120 Q110 108 142 118 Z" fill="#fff" stroke="#2f5bff" stroke-width="3" stroke-linejoin="round"/>
+      <g stroke="#cfdcff" stroke-width="2"><path d="M28 54 Q50 47 72 55M28 68 Q50 61 72 69M28 82 Q50 75 72 83M28 96 Q50 89 72 97"/><path d="M88 55 Q110 47 132 54M88 69 Q110 61 132 68M88 83 Q110 75 132 82"/></g>
+      <path d="M90 97 l8 8 l18 -20" fill="none" stroke="#20b486" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(35 120 40)"><rect x="112" y="2" width="14" height="62" rx="3" fill="#ffc83d" stroke="#1c3ccc" stroke-width="2.5"/><rect x="112" y="2" width="14" height="10" rx="3" fill="#ff6b5b" stroke="#1c3ccc" stroke-width="2.5"/><path d="M112 64 L119 80 L126 64 Z" fill="#ffe0b8" stroke="#1c3ccc" stroke-width="2.5" stroke-linejoin="round"/></g>
+      <path d="M30 10 l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffc83d"/>
+      <path d="M145 76 l2 5 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z" fill="#ff6b5b"/>
+      <circle cx="12" cy="70" r="4" fill="#20b486"/>
+    </svg>
+  </div>
   <label for="nombre">¿Quién estudia?</label>
   <div class="clr"><input type="text" id="nombre" list="nombres" placeholder="Nombre" autocomplete="off"><button class="x" id="xNombre" aria-label="Borrar el nombre" hidden>✕</button></div>
   <datalist id="nombres"></datalist>
@@ -118,8 +198,10 @@ a{color:var(--pri)}
   <div id="planTags"></div>
   <h2 id="planTit"></h2>
   <p id="planRes" class="mut"></p>
-  <button class="wide" id="goClase">📘 Explicame el tema (clase guiada)</button>
-  <button class="wide" id="goEval">✏️ Evaluame (5 ejercicios)</button>
+  <div class="tiles">
+    <button class="tile t1" id="goClase"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10 Q15 6 24 11 L24 40 Q15 35 6 38Z M42 10 Q33 6 24 11 L24 40 Q33 35 42 38Z" fill="#fff"/><path d="M11 17h8M11 23h8M29 17h8M29 23h8" stroke="#2f5bff" stroke-width="2.4" stroke-linecap="round"/></svg>Explicame el tema<small>Clase guiada, paso a paso, con dibujos y preguntas</small></button>
+    <button class="tile t2" id="goEval"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="5" fill="#fff"/><path d="M15 17l3 3 6-6M15 29l3 3 6-6" stroke="#20b486" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 17h6M28 29h6" stroke="#ff6b5b" stroke-width="3" stroke-linecap="round"/></svg>Evaluame<small>5 ejercicios con devolución en cada respuesta</small></button>
+  </div>
   <div id="planErr" class="err" hidden></div>
 </section>
 
@@ -147,7 +229,7 @@ a{color:var(--pri)}
 <section class="card" id="eval" hidden>
   <div class="prog" id="prog"></div>
   <p class="mut" id="evTit"></p>
-  <div class="big" id="evQ"></div>
+  <div class="board" id="evQ"></div>
   <div class="row">
     <button class="sec" id="evOir">🔊 Escuchar</button>
     <button class="warn" id="noEntiendo">🤔 No entiendo el tema</button>
@@ -163,7 +245,15 @@ a{color:var(--pri)}
 
 <!-- FINAL -->
 <section class="card center" id="fin" hidden>
-  <h2>¡Terminaste! 🎉</h2>
+  <svg class="trophy" viewBox="0 0 160 150" aria-hidden="true">
+    <path d="M48 20h64v30a32 32 0 0 1-64 0z" fill="#ffc83d" stroke="#b37f00" stroke-width="4"/>
+    <path d="M48 28H30a18 18 0 0 0 20 26M112 28h18a18 18 0 0 1-20 26" fill="none" stroke="#b37f00" stroke-width="5"/>
+    <rect x="72" y="82" width="16" height="22" fill="#e0a400"/><rect x="50" y="104" width="60" height="18" rx="5" fill="#2f5bff"/>
+    <path d="M80 34l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff"/>
+    <path d="M20 16l2 6 6 1-5 4 2 6-5-3-5 3 2-6-5-4 6-1z" fill="#ff6b5b"/><circle cx="140" cy="22" r="5" fill="#20b486"/><circle cx="18" cy="96" r="4" fill="#2f5bff"/><path d="M140 90l2 5 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z" fill="#ffc83d"/>
+  </svg>
+  <h2>¡Terminaste!</h2>
+  <div class="stars" id="stars"></div>
   <p class="score" id="total"></p>
   <p id="finTxt"></p>
   <button class="wide" id="mas">Otros 5 ejercicios del mismo tema</button>
@@ -173,6 +263,7 @@ a{color:var(--pri)}
 </section>
 
 </main>
+<canvas id="confeti" hidden></canvas>
 <div id="holder" hidden>
   <div id="answer">
     <button class="mic" id="mic" aria-label="Responder hablando">
@@ -331,14 +422,41 @@ $('mute').onclick = () => {
 function syncX() {
   $('xNombre').hidden = !$('nombre').value; $('xTema').hidden = !$('tema').value; $('xFotos').hidden = imgs.length < 2;
 }
-$('nombre').oninput = $('tema').oninput = syncX;
+$('nombre').oninput = () => { syncX(); hola(); };
+$('tema').oninput = syncX;
 $('xNombre').onclick = () => {
-  const n = $('nombre').value.trim(); $('nombre').value = ''; syncX(); $('nombre').focus();
+  const n = $('nombre').value.trim(); $('nombre').value = ''; syncX(); hola(); $('nombre').focus();
   let names = []; try { names = JSON.parse(store.get('nombres')) || []; } catch (e) {}
   store.set('nombres', JSON.stringify(names.filter(x => x !== n))); store.set('ultimo', '');
 };
 $('xTema').onclick = () => { $('tema').value = ''; syncX(); $('tema').focus(); };
 $('xFotos').onclick = () => { imgs = []; drawThumbs(); };
+
+/* ---------- Confeti y saludo ---------- */
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('confeti'), x = c.getContext('2d');
+  c.hidden = false; c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#2f5bff', '#ffc83d', '#ff6b5b', '#20b486', '#8fb0ff'];
+  const ps = Array.from({ length: n || 90 }, () => ({
+    x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .45,
+    vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, r: Math.random() * 6 + 4,
+    a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[Math.floor(Math.random() * cols.length)]
+  }));
+  let t = 0;
+  (function frame() {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of ps) {
+      p.vy += .45; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.a += p.va;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore();
+    }
+    if (++t < 110) requestAnimationFrame(frame); else { x.clearRect(0, 0, c.width, c.height); c.hidden = true; }
+  })();
+}
+function hola() {
+  const n = $('nombre').value.trim();
+  $('hola').textContent = n ? '¡Hola, ' + n + '!' : '¿Qué estudiamos hoy?';
+}
 
 /* ---------- Clave ---------- */
 $('saveKey').onclick = async () => {
@@ -397,7 +515,7 @@ function goHome() {
   if (old && old.finished) { store.del('estado'); old = null; S = null; imgs = []; $('tema').value = ''; }
   $('seguir').hidden = !(old && old.ctx);
   if (old && old.ctx) $('seguir').textContent = 'Seguir con lo anterior: ' + old.ctx.topic;
-  drawThumbs(); syncX();
+  drawThumbs(); syncX(); hola();
 }
 $('inicio').onclick = () => { speechSynthesis.cancel(); stopRec(); goHome(); };
 $('seguir').onclick = () => {
@@ -486,7 +604,7 @@ async function openLesson(o) {
   } catch (e) { lessonFail(e); }
 }
 function lessonWait(msg) {
-  $('lBody').innerHTML = '<div class="wait"><span class="spin"></span>' + esc(msg) + '</div>';
+  $('lBody').innerHTML = '<div class="wait"><span class="dots"><i></i><i></i><i></i></span>' + esc(msg) + '</div>';
   stashAnswer();
   $('lRes').innerHTML = ''; $('lBtns').hidden = true; $('lEnd').hidden = true; $('lProg').innerHTML = ''; $('lTit').textContent = '';
 }
@@ -506,8 +624,8 @@ function drawStep() {
     (L.redo ? '<p class="mut">Te lo cuento de otra manera (' + (L.redo + 1) + '.ª explicación)</p>' : '') +
     '<div class="step"><p>' + esc(st.explain) + '</p>' + (st.example ? '<div class="ex"><b>Ejemplo:</b> ' + esc(st.example) + '</div>' : '') + '</div>' +
     (svg ? '<div class="visual"><img alt="Dibujo que muestra la idea" src="' + svg + '" onerror="this.parentNode.remove()"></div>' : '') +
-    '<div class="step" style="border-color:var(--acc)"><h3>Tu turno</h3><p class="big" style="font-size:20px">' + esc(st.question) + '</p>' +
-    '<div class="row"><button class="sec" id="lOir">🔊 Escuchar</button></div></div>';
+    '<h3 style="margin-top:16px">Tu turno</h3><div class="board">' + esc(st.question) + '</div>' +
+    '<div class="row"><button class="sec" id="lOir">🔊 Escuchar</button></div>';
   $('lOir').onclick = () => speak(st.explain + (st.example ? '. Por ejemplo: ' + st.example : '') + '. Ahora te pregunto: ' + st.question, 'es', true);
   placeAnswer('lSlot', 'claseErr', answerStep);
   $('lBtns').hidden = false; $('lNext').hidden = true; $('noEntendi').hidden = false;
@@ -517,7 +635,7 @@ function drawStep() {
 async function answerStep(ans) {
   const L = S.lesson, st = L.step;
   $('answer').hidden = true; $('noEntendi').hidden = true;
-  $('lRes').innerHTML = '<div class="wait"><span class="spin"></span>Escuchando tu respuesta...</div>';
+  $('lRes').innerHTML = '<div class="wait"><span class="dots"><i></i><i></i><i></i></span>Escuchando tu respuesta...</div>';
   L.tries++;
   let p = ctxText() + 'Guided lesson. Current concept: "' + L.concepts[L.i] + '". Explanation given: "' + st.explain + '". ' +
     'Question asked: "' + st.question + '". Expected answer: "' + st.answer + '". This is try number ' + L.tries + '. ';
@@ -532,6 +650,7 @@ async function answerStep(ans) {
   try {
     const r = await gemini(parts);
     const ok = !!r.correct;
+    if (ok) confetti(60);
     $('lRes').innerHTML = '<div class="res ' + (ok ? 'ok' : 'bad') + '">' +
       '<div class="score">' + (ok ? '⭐ ¡Bien!' : 'Casi...') + '</div>' +
       (r.heard ? '<p class="mut">Tu respuesta: “' + esc(r.heard) + '”</p>' : '') +
@@ -686,7 +805,7 @@ async function toWav(blob) {
 async function evaluate(ans) {
   const it = S.ex.items[S.ex.idx];
   $('answer').hidden = true; $('noEntiendo').hidden = true;
-  $('evRes').innerHTML = '<div class="wait"><span class="spin"></span>Revisando la respuesta...</div>';
+  $('evRes').innerHTML = '<div class="wait"><span class="dots"><i></i><i></i><i></i></span>Revisando la respuesta...</div>';
   const english = S.ctx.lang === 'en';
   let p = ctxText() + 'Exercise: "' + it.q + '". Expected answer: "' + it.a + '" (' + (it.why || '') + '). Equivalent correct answers also count. ';
   p += ans.audio ? 'The student answered out loud in the attached audio. Transcribe exactly what they said, then evaluate. ' : 'The student typed: "' + ans.text + '". ';
@@ -708,6 +827,7 @@ async function evaluate(ans) {
       (r.explain ? '<p>' + esc(r.explain) + '</p>' : '') +
       (r.pronunciation ? '<p class="mut">Pronunciación: ' + esc(r.pronunciation) + '</p>' : '') + '</div>';
     S.ex.scores[S.ex.idx] = Math.max(S.ex.scores[S.ex.idx] || 0, s); save();
+    if (ok) confetti(70);
     $('evNext').hidden = false; $('noEntiendo').hidden = false;
     $('sig').textContent = S.ex.idx + 1 < S.ex.items.length ? 'Siguiente ➜' : 'Ver resultado ➜';
     speak(r.feedback || '', 'es');
@@ -726,6 +846,9 @@ function finish() {
   const sc = S.ex.scores.filter(x => x != null);
   const prom = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length * 10) / 10 : 0;
   $('total').textContent = 'Promedio: ' + prom + ' / 10';
+  const st = Math.max(1, Math.round(prom / 2));
+  $('stars').innerHTML = [1, 2, 3, 4, 5].map(k => '<span class="' + (k <= st ? 'on' : '') + '" style="animation-delay:' + (k * .12) + 's">⭐</span>').join('');
+  if (prom >= 6) setTimeout(() => confetti(140), 250);
   const msg = prom >= 8 ? '¡Excelente' : prom >= 6 ? '¡Muy bien' : '¡Buen intento';
   $('finTxt').textContent = msg + (S.name ? ', ' + S.name : '') + '! ' + (prom < 6 ? 'Te conviene repasar la explicación y volver a intentar.' : 'Seguí así.');
   speak($('finTxt').textContent, 'es');
