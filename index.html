@@ -170,7 +170,7 @@ a{color:var(--pri)}
 <script>
 {
 const $ = id => document.getElementById(id);
-const MODELS = ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+const MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.1-flash-lite'];
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -222,9 +222,11 @@ async function gemini(parts) {
   let last = 'Error desconocido';
   for (const m of order) {
     let r, j;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 75000);
     try {
       r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
-        method: 'POST',
+        method: 'POST', signal: ctl.signal,
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({
           system_instruction: { parts: [{ text: TEACHER }] },
@@ -233,7 +235,12 @@ async function gemini(parts) {
         })
       });
       j = await r.json().catch(() => ({}));
-    } catch (e) { throw new Error('Sin conexión a internet. Revisá el wifi o los datos.'); }
+    } catch (e) {
+      clearTimeout(timer);
+      if (e.name === 'AbortError') { last = 'Gemini tardó demasiado en responder. Probá de nuevo.'; if (pref === m) store.del('gmodel'); continue; }
+      throw new Error('Sin conexión a internet. Revisá el wifi o los datos.');
+    }
+    clearTimeout(timer);
     if (r.ok) {
       store.set('gmodel', m); $('modelo').textContent = m;
       const t = j.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('') || '';
@@ -243,6 +250,7 @@ async function gemini(parts) {
     if (/api key not valid|API_KEY_INVALID/i.test(msg)) throw new Error('La clave de Gemini no es válida. Cambiala en Ajustes.');
     if (r.status === 403) throw new Error('La clave no tiene permiso para usar Gemini. Sacá una nueva en AI Studio.');
     if (r.status === 429) { last = 'Se llegó al límite gratuito por un rato. Esperá un minuto y probá de nuevo.'; continue; }
+    if (r.status === 503) { last = 'Gemini está muy ocupado en este momento. Probá de nuevo en un minuto.'; if (pref === m) store.del('gmodel'); continue; }
     if (pref === m) store.del('gmodel');
     last = msg;
   }
