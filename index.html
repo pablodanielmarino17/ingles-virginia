@@ -4,115 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1f5fbf">
-<title>Inglés con Virginia</title>
+<title>Aprendo en casa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f7ff;--card:#fff;--ink:#16223a;--mut:#5b6b88;--pri:#1f5fbf;--acc:#ff8a3d;--ok:#1f9d63;--bad:#d64545;--line:#d9e2f2}
+:root{--bg:#f3f7ff;--card:#fff;--ink:#16223a;--mut:#5b6b88;--pri:#1f5fbf;--acc:#ff8a3d;--ok:#1f9d63;--bad:#d64545;--line:#d9e2f2;--soft:#e6edf9}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
 header{background:var(--pri);color:#fff;padding:18px 16px 22px}
-header h1{font:600 28px/1.1 Fredoka,sans-serif;margin:0;max-width:640px;margin-inline:auto}
-header p{margin:4px auto 0;max-width:640px;opacity:.85;font-size:15px}
-main{max-width:640px;margin:-10px auto 0;padding:0 14px 40px}
+header .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header h1{font:600 26px/1.1 Fredoka,sans-serif;margin:0;flex:1}
+header button{background:rgba(255,255,255,.18);min-height:40px;padding:8px 12px;font-size:15px}
+main{max-width:680px;margin:-10px auto 0;padding:0 14px 40px}
 .card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(20,40,90,.08)}
-h2{font:600 20px/1.2 Fredoka,sans-serif;margin:0 0 10px}
+h2{font:600 21px/1.2 Fredoka,sans-serif;margin:0 0 10px}
+h3{font:600 18px/1.25 Fredoka,sans-serif;margin:0 0 6px}
 label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
 input[type=text],input[type=password],select,textarea{width:100%;font:16px Nunito,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-input:focus,select:focus,button:focus-visible{outline:3px solid #9dbcf0;outline-offset:1px}
-button{font:700 17px Nunito,sans-serif;border:0;border-radius:14px;padding:13px 18px;min-height:48px;background:var(--pri);color:#fff;cursor:pointer}
-button.sec{background:#e6edf9;color:var(--pri)}
-button.wide{width:100%;margin-top:16px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #9dbcf0;outline-offset:1px}
+button{font:700 17px Nunito,sans-serif;border:0;border-radius:14px;padding:12px 16px;min-height:48px;background:var(--pri);color:#fff;cursor:pointer}
+button.sec{background:var(--soft);color:var(--pri)}
+button.warn{background:#fff1e6;color:#b3541a}
+button.wide{width:100%;margin-top:12px}
 button:disabled{opacity:.55;cursor:default}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row>*{flex:1 1 140px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.row>*{flex:1 1 150px}
 .mut{color:var(--mut);font-size:14px}
-.foto{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:14px;min-height:120px;cursor:pointer;color:var(--mut);text-align:center;padding:10px;overflow:hidden}
-.foto img{max-width:100%;max-height:260px;border-radius:10px}
-.q{font:600 26px/1.25 Fredoka,sans-serif;margin:6px 0 14px;color:var(--ink)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs div{position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:3px;right:3px;min-height:0;width:28px;height:28px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);font-size:14px}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);font-size:15px}
+.tag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px;margin:0 6px 6px 0}
+.big{font:600 24px/1.25 Fredoka,sans-serif;margin:6px 0 12px;white-space:pre-line}
 .prog{display:flex;gap:5px;margin-bottom:10px}
 .prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
 .prog i.d{background:var(--ok)}.prog i.c{background:var(--acc)}
-.mic{display:block;margin:10px auto 6px;width:132px;height:132px;border-radius:50%;background:var(--acc);font-size:17px;box-shadow:0 6px 18px rgba(255,138,61,.4)}
+.step{border-left:5px solid var(--pri);background:#f6f9ff;border-radius:12px;padding:12px 14px;margin:10px 0}
+.step p{margin:6px 0;white-space:pre-line}
+.ex{background:#fff8e6;border-radius:10px;padding:8px 10px;margin-top:8px;white-space:pre-line}
+.mic{display:block;margin:14px auto 4px;width:118px;height:118px;border-radius:50%;background:var(--acc);font-size:16px;box-shadow:0 6px 18px rgba(255,138,61,.4)}
 .mic.rec{background:var(--bad);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
-@media(prefers-reduced-motion:reduce){.mic.rec{animation:none}}
-.mic svg{width:46px;height:46px;display:block;margin:0 auto 4px}
+.mic svg{width:42px;height:42px;display:block;margin:0 auto 2px}
 .center{text-align:center}
+.or{text-align:center;color:var(--mut);font-size:14px;margin:8px 0}
 .res{border-radius:14px;padding:14px;margin-top:14px;background:#f1f6ff;border-left:6px solid var(--pri)}
 .res.ok{border-color:var(--ok);background:#eefaf4}.res.bad{border-color:var(--acc);background:#fff5ee}
+.res p{margin:6px 0;white-space:pre-line}
 .score{font:600 22px Fredoka,sans-serif}
-.res p{margin:6px 0}
 .err{background:#fdecec;color:#8a1f1f;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:15px}
+.wait{text-align:center;color:var(--mut);padding:18px 0}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.mic.rec,.spin{animation:none}}
 details summary{cursor:pointer;font-weight:700;color:var(--pri)}
 a{color:var(--pri)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header>
-  <h1>Inglés con Virginia</h1>
-  <p>Foto de la carpeta, preguntas en voz alta y corrección al instante.</p>
-</header>
+<header><div class="in"><h1>Aprendo en casa</h1><button id="inicio" hidden>Inicio</button></div></header>
 <main>
 
-<!-- CONFIGURACIÓN DE LA CLAVE -->
+<!-- CLAVE -->
 <section class="card" id="cfg">
   <h2>Primera vez: clave de Gemini</h2>
-  <p class="mut">Se pega una sola vez y queda guardada en este teléfono. Es gratis: se saca en <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> con una cuenta de Google.</p>
+  <p class="mut">Se pega una sola vez y queda guardada en este teléfono. Es gratis: se saca en <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a>.</p>
   <label for="key">Clave de API</label>
   <input type="password" id="key" placeholder="AIza..." autocomplete="off">
   <button class="wide" id="saveKey">Guardar clave</button>
   <div id="cfgErr" class="err" hidden></div>
 </section>
 
-<!-- CREAR ACTIVIDAD -->
-<section class="card" id="setup" hidden>
-  <h2>Nueva actividad</h2>
-  <label>Foto de la carpeta (opcional)</label>
-  <div class="foto" id="fotoBox">Todavía no hay foto</div>
-  <div class="row" style="margin-top:10px">
+<!-- INICIO -->
+<section class="card" id="home" hidden>
+  <h2>¿Qué estudiamos hoy?</h2>
+  <label for="nombre">¿Quién estudia?</label>
+  <input type="text" id="nombre" list="nombres" placeholder="Nombre" autocomplete="off">
+  <datalist id="nombres"></datalist>
+
+  <label>Fotos de la carpeta o del libro</label>
+  <div id="thumbs" class="thumbs"></div>
+  <div class="row">
     <button class="sec" id="btnCam">📷 Sacar foto</button>
     <button class="sec" id="btnGal">🖼️ Elegir de la galería</button>
   </div>
-  <input type="file" id="foto" accept="image/*" capture="environment" hidden>
-  <input type="file" id="fotoGal" accept="image/*" hidden>
-  <label for="tema">Temas de la actividad</label>
-  <textarea id="tema" rows="3" placeholder="Escribí uno o varios temas. Ej: animals, verb to be, my family, the time"></textarea>
-  <p class="mut">Podés usar la foto, los temas o las dos cosas juntas.</p>
-  <div class="row">
-    <div><label for="cant">Preguntas</label>
-      <select id="cant"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></div>
-    <div><label for="nivel">Nivel</label>
-      <select id="nivel"><option value="beginner">Inicial</option><option value="elementary" selected>Básico</option><option value="intermediate">Intermedio</option></select></div>
-  </div>
-  <button class="wide" id="crear">Crear actividad</button>
-  <button class="wide sec" id="retomar" hidden>Seguir la actividad anterior</button>
-  <div id="setErr" class="err" hidden></div>
+  <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fGal" accept="image/*" multiple hidden>
+
+  <label for="tema">Tema o consigna</label>
+  <textarea id="tema" rows="3" placeholder="Ej: fracciones equivalentes; verb to be; las partes de la planta; lo que pidió la maestra"></textarea>
+  <p class="mut">Podés usar fotos, texto o las dos cosas.</p>
+
+  <button class="wide" id="analizar">Ver de qué se trata</button>
+  <button class="wide sec" id="seguir" hidden>Seguir con lo anterior</button>
+  <div id="homeErr" class="err" hidden></div>
   <details style="margin-top:16px"><summary>Ajustes</summary>
     <p class="mut">Modelo en uso: <span id="modelo">automático</span>.</p>
     <button class="sec" id="borrarKey">Cambiar la clave de Gemini</button>
   </details>
 </section>
 
-<!-- PRÁCTICA -->
-<section class="card" id="prac" hidden>
+<!-- PLAN -->
+<section class="card" id="plan" hidden>
+  <div id="planTags"></div>
+  <h2 id="planTit"></h2>
+  <p id="planRes" class="mut"></p>
+  <button class="wide" id="goClase">📘 Explicame el tema</button>
+  <button class="wide" id="goEval">✏️ Evaluame (5 ejercicios)</button>
+  <div id="planErr" class="err" hidden></div>
+</section>
+
+<!-- CLASE -->
+<section class="card" id="clase" hidden>
+  <div id="claseTags"></div>
+  <div id="claseBody"></div>
+  <div id="claseErr" class="err" hidden></div>
+  <div id="claseBtns" hidden>
+    <button class="wide warn" id="noEntendi">😕 No entendí la explicación</button>
+    <button class="wide" id="claseSig"></button>
+  </div>
+</section>
+
+<!-- EJERCICIOS -->
+<section class="card" id="eval" hidden>
   <div class="prog" id="prog"></div>
-  <p class="mut" id="tit"></p>
-  <div class="q" id="q"></div>
-  <div class="row"><button class="sec" id="oir">🔊 Escuchar otra vez</button></div>
-  <button class="mic" id="mic" aria-label="Grabar respuesta">
-    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
-    <span id="micTxt">Responder</span>
-  </button>
-  <p class="center mut" id="micHint">Tocá, decí la respuesta en inglés y volvé a tocar.</p>
-  <div id="res"></div>
-  <div id="pracErr" class="err" hidden></div>
-  <div class="row" style="margin-top:14px">
-    <button class="sec" id="repetir" hidden>Intentar de nuevo</button>
-    <button id="sig" hidden>Siguiente ➜</button>
+  <p class="mut" id="evTit"></p>
+  <div class="big" id="evQ"></div>
+  <div class="row">
+    <button class="sec" id="evOir">🔊 Escuchar</button>
+    <button class="warn" id="noEntiendo">🤔 No entiendo el tema</button>
+  </div>
+  <div id="answer">
+    <button class="mic" id="mic" aria-label="Responder hablando">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
+      <span id="micTxt">Hablar</span>
+    </button>
+    <p class="center mut" id="micHint">Tocá, respondé y volvé a tocar.</p>
+    <p class="or">o escribí la respuesta</p>
+    <textarea id="txt" rows="2" placeholder="Tu respuesta"></textarea>
+    <button class="wide" id="enviar">Enviar respuesta</button>
+  </div>
+  <div id="evRes"></div>
+  <div id="evErr" class="err" hidden></div>
+  <div class="row" id="evNext" hidden>
+    <button class="sec" id="otraVez">Intentar de nuevo</button>
+    <button id="sig">Siguiente ➜</button>
   </div>
 </section>
 
@@ -121,8 +160,9 @@ a{color:var(--pri)}
   <h2>¡Terminaste! 🎉</h2>
   <p class="score" id="total"></p>
   <p id="finTxt"></p>
-  <button class="wide" id="mas">Más preguntas del mismo tema</button>
-  <button class="wide sec" id="nueva">Nueva actividad con otra foto</button>
+  <button class="wide" id="mas">Otros 5 ejercicios del mismo tema</button>
+  <button class="wide sec" id="finClase">Repasar la explicación</button>
+  <button class="wide sec" id="nuevo">Empezar otro tema</button>
   <div id="finErr" class="err" hidden></div>
 </section>
 
@@ -136,61 +176,88 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
-let img = null;        // {mime, data} de la foto
-let act = null;        // {title, topic, level, questions:[{q,a}], idx, scores:[]}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let imgs = [];   // fotos en memoria [{mime,data,src}]
+let S = null;    // estado guardado: {name, ctx, lesson, ex}
 let rec = null, chunks = [], stream = null;
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(id) { for (const s of ['cfg','setup','prac','fin']) $(s).hidden = s !== id; window.scrollTo(0, 0); }
+function save() { if (S) store.set('estado', JSON.stringify(S)); }
+function show(id) {
+  for (const s of ['cfg','home','plan','clase','eval','fin']) $(s).hidden = s !== id;
+  $('inicio').hidden = id === 'cfg' || id === 'home';
+  window.scrollTo(0, 0);
+}
 function err(id, msg) { const e = $(id); e.textContent = msg || ''; e.hidden = !msg; }
 function busy(btn, on, txt) {
   if (on) { btn.dataset.t = btn.innerHTML; btn.innerHTML = '<span class="spin"></span>' + txt; btn.disabled = true; }
   else { if (btn.dataset.t) btn.innerHTML = btn.dataset.t; btn.disabled = false; }
 }
-function save() { store.set('act', JSON.stringify(act)); }
+function tags(ctx) { return ctx ? '<span class="tag">' + esc(ctx.subject) + '</span><span class="tag">' + esc(ctx.level || '') + '</span>' : ''; }
+const nombre = () => (S && S.name) || 'el alumno';
 
 /* ---------- Voz ---------- */
 function speak(text, lang) {
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang || 'en-US'; u.rate = 0.88;
-    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(u.lang.slice(0, 2)));
+    const l = lang === 'en' ? 'en-US' : lang === 'es' || !lang ? 'es-AR' : lang;
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = l; u.rate = l.startsWith('en') ? 0.88 : 1;
+    const vs = speechSynthesis.getVoices();
+    const v = vs.find(v => v.lang === l) || vs.find(v => v.lang && v.lang.startsWith(l.slice(0, 2)));
     if (v) u.voice = v;
     speechSynthesis.speak(u);
   } catch (e) {}
 }
 
 /* ---------- Gemini ---------- */
+const TEACHER = 'You are a patient, warm private tutor for a primary/secondary school student in Argentina. ' +
+  'Teach with learning-science principles: activate what the student already knows, break ideas into small steps, one idea at a time, concrete everyday Argentine examples, check understanding, never shame mistakes, praise effort. ' +
+  'Always write to the student in Rioplatense Spanish using "vos" (except English content being taught). Plain text only: no LaTeX, no markdown, no asterisks; write math like 3/4, 2 x 5, 10 : 2. ' +
+  'Base everything on the student\'s own school material when it is provided. Always reply ONLY with valid JSON in the requested format.';
+
 async function gemini(parts) {
   const key = store.get('gkey');
-  const order = store.get('gmodel') ? [store.get('gmodel'), ...MODELS.filter(m => m !== store.get('gmodel'))] : MODELS;
+  const pref = store.get('gmodel');
+  const order = pref ? [pref, ...MODELS.filter(m => m !== pref)] : MODELS;
   let last = 'Error desconocido';
   for (const m of order) {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.6 } })
-    });
-    const j = await r.json().catch(() => ({}));
+    let r, j;
+    try {
+      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: TEACHER }] },
+          contents: [{ role: 'user', parts }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.7 }
+        })
+      });
+      j = await r.json().catch(() => ({}));
+    } catch (e) { throw new Error('Sin conexión a internet. Revisá el wifi o los datos.'); }
     if (r.ok) {
       store.set('gmodel', m); $('modelo').textContent = m;
-      const t = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+      const t = j.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('') || '';
       return parseJSON(t);
     }
     const msg = j.error?.message || ('HTTP ' + r.status);
-    if (r.status === 400 && /api key/i.test(msg)) throw new Error('La clave de Gemini no es válida. Revisala en Ajustes.');
-    if (r.status === 403) throw new Error('La clave no tiene permiso para Gemini. Sacá una nueva en AI Studio.');
+    if (/api key not valid|API_KEY_INVALID/i.test(msg)) throw new Error('La clave de Gemini no es válida. Cambiala en Ajustes.');
+    if (r.status === 403) throw new Error('La clave no tiene permiso para usar Gemini. Sacá una nueva en AI Studio.');
     if (r.status === 429) { last = 'Se llegó al límite gratuito por un rato. Esperá un minuto y probá de nuevo.'; continue; }
-    if (r.status === 404 || r.status === 400) { last = msg; if (store.get('gmodel') === m) store.del('gmodel'); continue; }
+    if (pref === m) store.del('gmodel');
     last = msg;
   }
   throw new Error(last);
 }
 function parseJSON(t) {
   const a = t.indexOf('{'), b = t.lastIndexOf('}');
-  if (a < 0) throw new Error('La IA no devolvió una respuesta válida. Probá de nuevo.');
+  if (a < 0) throw new Error('La respuesta de la IA vino incompleta. Probá de nuevo.');
   return JSON.parse(t.slice(a, b + 1));
+}
+const photoParts = () => imgs.map(i => ({ inline_data: { mime_type: i.mime, data: i.data } }));
+function ctxText() {
+  const c = S.ctx;
+  return 'Student: ' + nombre() + '. Subject: ' + c.subject + '. Topic: ' + c.topic + '. Level: ' + c.level + '. ' +
+    'Notes about the student\'s school material: ' + c.summary + (c.request ? ' What the family wrote: ' + c.request : '') + '. ';
 }
 
 /* ---------- Clave ---------- */
@@ -199,91 +266,217 @@ $('saveKey').onclick = async () => {
   if (!k) return err('cfgErr', 'Pegá la clave primero.');
   store.set('gkey', k); err('cfgErr');
   busy($('saveKey'), true, 'Probando la clave...');
-  try { await gemini([{ text: 'Reply with JSON {"ok":true}' }]); $('key').value = ''; initSetup(); }
+  try { await gemini([{ text: 'Reply with JSON {"ok":true}' }]); $('key').value = ''; goHome(); }
   catch (e) { store.del('gkey'); err('cfgErr', e.message); }
   finally { busy($('saveKey'), false); }
 };
 $('borrarKey').onclick = () => { store.del('gkey'); store.del('gmodel'); show('cfg'); };
 
-/* ---------- Foto ---------- */
-$('btnCam').onclick = () => $('foto').click();
-$('btnGal').onclick = () => $('fotoGal').click();
-$('foto').onchange = $('fotoGal').onchange = async e => {
-  const f = e.target.files[0]; if (!f) return;
-  const url = URL.createObjectURL(f);
-  const im = new Image();
-  im.onload = () => {
-    const s = Math.min(1, 1600 / Math.max(im.width, im.height));
-    const c = document.createElement('canvas');
-    c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
-    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-    const d = c.toDataURL('image/jpeg', 0.85);
-    img = { mime: 'image/jpeg', data: d.split(',')[1] };
-    $('fotoBox').innerHTML = '<img alt="Foto de la carpeta" src="' + d + '">';
-    URL.revokeObjectURL(url);
+/* ---------- Fotos ---------- */
+$('btnCam').onclick = () => $('fCam').click();
+$('btnGal').onclick = () => $('fGal').click();
+$('fCam').onchange = $('fGal').onchange = async e => {
+  for (const f of [...e.target.files]) {
+    if (imgs.length >= 6) { err('homeErr', 'Hasta 6 fotos por tema.'); break; }
+    try { imgs.push(await shrink(f)); } catch (x) {}
+  }
+  e.target.value = '';
+  drawThumbs();
+};
+function shrink(f) {
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => {
+      const s = Math.min(1, 1500 / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      const d = c.toDataURL('image/jpeg', 0.82);
+      URL.revokeObjectURL(url);
+      ok({ mime: 'image/jpeg', data: d.split(',')[1], src: d });
+    };
+    im.onerror = ko; im.src = url;
+  });
+}
+function drawThumbs() {
+  $('thumbs').innerHTML = imgs.length
+    ? imgs.map((i, n) => '<div><img alt="Foto ' + (n + 1) + '" src="' + i.src + '"><button data-n="' + n + '" aria-label="Quitar foto">✕</button></div>').join('')
+    : '<span class="empty" style="flex:1">Sin fotos todavía</span>';
+  for (const b of $('thumbs').querySelectorAll('button')) b.onclick = () => { imgs.splice(+b.dataset.n, 1); drawThumbs(); };
+}
+
+/* ---------- Inicio ---------- */
+function goHome() {
+  show('home');
+  $('modelo').textContent = store.get('gmodel') || 'automático';
+  let names = []; try { names = JSON.parse(store.get('nombres')) || []; } catch (e) {}
+  $('nombres').innerHTML = names.map(n => '<option value="' + esc(n) + '">').join('');
+  if (!$('nombre').value) $('nombre').value = names[0] || '';
+  let old = null; try { old = JSON.parse(store.get('estado')); } catch (e) {}
+  $('seguir').hidden = !(old && old.ctx);
+  if (old && old.ctx) $('seguir').textContent = 'Seguir con lo anterior: ' + old.ctx.topic;
+  drawThumbs();
+}
+$('inicio').onclick = () => { speechSynthesis.cancel(); stopRec(); goHome(); };
+$('seguir').onclick = () => {
+  try { S = JSON.parse(store.get('estado')); } catch (e) { return; }
+  if (S.ex && S.ex.items && S.ex.idx < S.ex.items.length) return startEx();
+  showPlan();
+};
+
+$('analizar').onclick = async () => {
+  const name = $('nombre').value.trim(), req = $('tema').value.trim();
+  err('homeErr');
+  if (!imgs.length && !req) return err('homeErr', 'Subí al menos una foto o escribí el tema.');
+  if (name) {
+    let names = []; try { names = JSON.parse(store.get('nombres')) || []; } catch (e) {}
+    store.set('nombres', JSON.stringify([name, ...names.filter(n => n !== name)].slice(0, 6)));
+  }
+  busy($('analizar'), true, 'Mirando el material...');
+  try {
+    const r = await gemini([
+      { text: 'Student name: ' + (name || 'unknown') + '. ' +
+        (imgs.length ? 'The attached photos show the student\'s school notebook, worksheet or book pages. Read them carefully. ' : '') +
+        (req ? 'The family wrote this about what to study: "' + req + '". ' : '') +
+        'Identify the school subject (in Spanish, e.g. Matemática, Prácticas del Lenguaje, Inglés, Ciencias Naturales, Ciencias Sociales, Historia, Geografía, Física, Química, Biología, Construcción de la Ciudadanía) and the specific topic. ' +
+        'Estimate the school level (e.g. "4.º grado", "1.er año"). ' +
+        'Set "lang" to "en" only when the subject is English as a foreign language (exercises will be answered in English), otherwise "es". ' +
+        'Write "summary": detailed notes (max 150 words) of the concepts, vocabulary, rules, examples and exercise types seen, so a tutor can teach and test exactly this. ' +
+        'JSON: {"subject":"","topic":"short topic in Spanish","level":"","lang":"es|en","summary":"","intro":"one friendly sentence in Spanish to the student saying what we will study"}' },
+      ...photoParts()
+    ]);
+    S = { name, ctx: { subject: r.subject || 'Tema', topic: r.topic || req, level: r.level || '', lang: r.lang === 'en' ? 'en' : 'es', summary: r.summary || req, intro: r.intro || '', request: req }, lesson: null, ex: null };
+    save(); showPlan();
+  } catch (e) { err('homeErr', e.message); }
+  finally { busy($('analizar'), false); }
+};
+
+function showPlan() {
+  show('plan'); err('planErr');
+  $('planTags').innerHTML = tags(S.ctx);
+  $('planTit').textContent = S.ctx.topic;
+  $('planRes').textContent = S.ctx.intro;
+  if (S.ctx.intro) speak(S.ctx.intro, 'es');
+}
+$('goClase').onclick = () => openLesson({ from: 'plan' });
+$('goEval').onclick = async () => {
+  if (S.ex && S.ex.items && S.ex.idx < S.ex.items.length) return startEx();
+  busy($('goEval'), true, 'Armando los ejercicios...'); err('planErr');
+  try { await makeExercises(); startEx(); } catch (e) { err('planErr', e.message); }
+  finally { busy($('goEval'), false); }
+};
+
+/* ---------- Clase ---------- */
+async function openLesson(o) {
+  // o: {from:'plan'|'ex'|'fin', focus?:string, retry?:bool}
+  const L = S.lesson && !o.retry && S.lesson.focus === (o.focus || '') ? S.lesson : null;
+  show('clase'); err('claseErr');
+  $('claseTags').innerHTML = tags(S.ctx);
+  $('claseBtns').hidden = true;
+  if (L && !o.retry) { S.lesson.from = o.from; drawLesson(); return; }
+  const attempt = o.retry ? (S.lesson.attempt || 1) + 1 : 1;
+  const prev = o.retry ? S.lesson.data : null;
+  $('claseBody').innerHTML = '<div class="wait"><span class="spin"></span>' + (o.retry ? 'Buscando otra forma de explicarlo...' : 'Preparando la clase...') + '</div>';
+  try {
+    let p = ctxText() + 'Create a short lesson (a mini class) about this topic for this student. ';
+    if (o.focus) p += 'The student did not understand this exercise: "' + o.focus + '". Focus the lesson on exactly what is needed to solve that kind of exercise (do not give away the exact answer). ';
+    if (prev) p += 'This is attempt ' + attempt + '. The student did NOT understand the previous explanation, titled "' + prev.title + '" which used these steps: ' + prev.steps.map(s => s.title).join(' / ') + '. ' +
+      'Explain it in a completely DIFFERENT way: a new everyday analogy, simpler words, smaller steps, a very concrete worked example. ' + (attempt > 2 ? 'Make it even simpler, like for a younger child, one tiny idea per step. ' : '');
+    if (S.ctx.lang === 'en') p += 'This is an English class: explain in Spanish, with short English examples; mark each English example clearly. ';
+    p += 'Use 3 to 5 steps, each text at most 70 words. End with one quick check question the student can answer in their head. ' +
+      'JSON: {"title":"","steps":[{"title":"","text":"","example":"worked example or empty"}],"check":"quick question","checkAnswer":"its answer"}';
+    const r = await gemini([{ text: p }, ...(attempt === 1 && !o.focus ? photoParts() : [])]);
+    if (!Array.isArray(r.steps) || !r.steps.length) throw new Error('La clase vino vacía. Probá de nuevo.');
+    S.lesson = { data: r, attempt, focus: o.focus || '', from: o.from };
+    save(); drawLesson();
+  } catch (e) {
+    $('claseBody').innerHTML = ''; err('claseErr', e.message);
+    $('claseBtns').hidden = !S.lesson;
+  }
+}
+function drawLesson() {
+  const d = S.lesson.data;
+  $('claseBody').innerHTML =
+    (S.lesson.attempt > 1 ? '<p class="mut">Explicación n.º ' + S.lesson.attempt + ', contada de otra manera</p>' : '') +
+    '<h2>' + esc(d.title) + '</h2>' +
+    d.steps.map((s, i) => '<div class="step"><h3>' + (i + 1) + '. ' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p>' +
+      (s.example ? '<div class="ex"><b>Ejemplo:</b> ' + esc(s.example) + '</div>' : '') +
+      '<div class="row" style="margin-top:8px"><button class="sec" data-i="' + i + '">🔊 Escuchar</button></div></div>').join('') +
+    (d.check ? '<div class="step" style="border-color:var(--acc)"><h3>Pensalo un momento</h3><p>' + esc(d.check) + '</p>' +
+      '<details><summary>Ver la respuesta</summary><p>' + esc(d.checkAnswer) + '</p></details></div>' : '');
+  for (const b of $('claseBody').querySelectorAll('button[data-i]')) b.onclick = () => {
+    const s = d.steps[+b.dataset.i]; speak(s.title + '. ' + s.text + (s.example ? '. Por ejemplo: ' + s.example : ''), 'es');
   };
-  im.src = url;
-};
-
-/* ---------- Crear actividad ---------- */
-const LV = { beginner: 'beginner (very simple words, age 7-9)', elementary: 'elementary (A1-A2, primary school)', intermediate: 'intermediate (A2-B1)' };
-async function crear(prev) {
-  const tema = prev ? prev.topic : $('tema').value.trim();
-  const level = prev ? prev.level : $('nivel').value;
-  const n = prev ? prev.questions.length : +$('cant').value;
-  if (!prev && !img && !tema) throw new Error('Sacá una foto de la carpeta o escribí un tema.');
-  let p = 'You are a warm English teacher for a Spanish-speaking girl from Argentina called Virginia. ';
-  p += prev ? 'Earlier questions were: ' + prev.questions.map(x => x.q).join(' | ') + '. Make ' + n + ' NEW different questions on the same topic and vocabulary. '
-            : (img ? 'Look at the attached photo of her school English folder. Find the topic, vocabulary and grammar she is studying and base the activity on it. ' : '') +
-              (tema ? 'Topics to practice (mix them across the questions): ' + tema + '. ' : '') + 'Make ' + n + ' questions. ';
-  p += 'Level: ' + LV[level] + '. Each question must be answered OUT LOUD in one short sentence (no multiple choice, no writing, no pointing at pictures). Mix question types: personal questions, "say it in English" prompts written in Spanish, completing a sentence, using a word from the folder. ' +
-       'Write each "q" so it can be read aloud. ' +
-       'Reply ONLY JSON: {"title":"short activity title in Spanish","topic":"topic in English","questions":[{"q":"the question","a":"one correct model answer in English"}]}';
-  const parts = [{ text: p }];
-  if (!prev && img) parts.push({ inline_data: { mime_type: img.mime, data: img.data } });
-  const r = await gemini(parts);
-  if (!Array.isArray(r.questions) || !r.questions.length) throw new Error('No se pudieron armar preguntas. Probá con una foto más clara.');
-  act = { title: r.title || 'Actividad', topic: r.topic || tema, level, questions: r.questions, idx: 0, scores: [] };
-  save(); startQ();
+  const f = S.lesson.from;
+  $('claseSig').textContent = f === 'ex' ? 'Entendí, volver al ejercicio ➜' : 'Entendí, quiero practicar ➜';
+  $('claseBtns').hidden = false;
 }
-$('crear').onclick = async () => {
-  err('setErr'); busy($('crear'), true, 'Armando la actividad...');
-  try { await crear(); } catch (e) { err('setErr', e.message); } finally { busy($('crear'), false); }
+$('noEntendi').onclick = () => openLesson({ from: S.lesson.from, focus: S.lesson.focus, retry: true });
+$('claseSig').onclick = async () => {
+  speechSynthesis.cancel();
+  if (S.ex && S.ex.items && S.ex.idx < S.ex.items.length) return startEx();
+  busy($('claseSig'), true, 'Armando los ejercicios...'); err('claseErr');
+  try { await makeExercises(); startEx(); } catch (e) { err('claseErr', e.message); }
+  finally { busy($('claseSig'), false); }
 };
-$('retomar').onclick = () => { try { act = JSON.parse(store.get('act')); startQ(); } catch (e) { err('setErr', 'No se pudo recuperar.'); } };
-$('mas').onclick = async () => {
-  err('finErr'); busy($('mas'), true, 'Armando más preguntas...');
-  try { await crear(act); } catch (e) { err('finErr', e.message); } finally { busy($('mas'), false); }
-};
-$('nueva').onclick = () => { store.del('act'); act = null; img = null; $('fotoBox').textContent = 'Todavía no hay foto'; $('tema').value = ''; initSetup(); };
 
-/* ---------- Práctica ---------- */
-function startQ() {
-  if (act.idx >= act.questions.length) return finish();
-  show('prac');
-  $('tit').textContent = act.title + ' · pregunta ' + (act.idx + 1) + ' de ' + act.questions.length;
-  $('prog').innerHTML = act.questions.map((_, i) => '<i class="' + (i < act.idx ? 'd' : i === act.idx ? 'c' : '') + '"></i>').join('');
-  $('q').textContent = act.questions[act.idx].q;
-  $('res').innerHTML = ''; err('pracErr');
-  $('sig').hidden = $('repetir').hidden = true;
-  $('mic').hidden = $('micHint').hidden = false;
-  speak(act.questions[act.idx].q);
+/* ---------- Ejercicios ---------- */
+async function makeExercises(prev) {
+  let p = ctxText() + 'Create 5 exercises to evaluate this topic, from easier to harder, like a short school test. ';
+  if (prev) p += 'Do NOT repeat these previous exercises: ' + prev.join(' | ') + '. ';
+  p += 'Each exercise must be answerable with a short answer that can be said out loud or typed (a number, a word, a sentence). No multiple choice, no drawing, no pointing at pictures. ' +
+    (S.ctx.lang === 'en' ? 'This is an English class: write the exercises in English (simple), or in Spanish when asking to translate; the student answers in English. Set "lang" to the language the exercise is written in. ' : 'Write the exercises in Spanish, "lang":"es". ') +
+    'JSON: {"items":[{"q":"the exercise, clear and complete","lang":"es|en","a":"correct answer","why":"one-line reason in Spanish"}]}';
+  const r = await gemini([{ text: p }, ...(!prev && imgs.length ? photoParts() : [])]);
+  if (!Array.isArray(r.items) || !r.items.length) throw new Error('No se pudieron armar los ejercicios. Probá de nuevo.');
+  S.ex = { items: r.items.slice(0, 5), idx: 0, scores: [] };
+  save();
 }
-$('oir').onclick = () => speak(act.questions[act.idx].q);
+function startEx() {
+  const E = S.ex;
+  if (E.idx >= E.items.length) return finish();
+  show('eval');
+  const it = E.items[E.idx];
+  $('prog').innerHTML = E.items.map((_, i) => '<i class="' + (i < E.idx ? 'd' : i === E.idx ? 'c' : '') + '"></i>').join('');
+  $('evTit').textContent = S.ctx.subject + ' · ' + S.ctx.topic + ' · ejercicio ' + (E.idx + 1) + ' de ' + E.items.length;
+  $('evQ').textContent = it.q;
+  $('evRes').innerHTML = ''; err('evErr'); $('txt').value = '';
+  $('answer').hidden = false; $('evNext').hidden = true; $('noEntiendo').hidden = false;
+  speak(it.q, it.lang);
+}
+$('evOir').onclick = () => { const it = S.ex.items[S.ex.idx]; speak(it.q, it.lang); };
+$('noEntiendo').onclick = () => { stopRec(); openLesson({ from: 'ex', focus: S.ex.items[S.ex.idx].q }); };
 
+function stopRec() {
+  if (rec && rec.state === 'recording') { rec.onstop = null; rec.stop(); }
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  $('mic').classList.remove('rec'); $('micTxt').textContent = 'Hablar';
+}
 $('mic').onclick = async () => {
   if (rec && rec.state === 'recording') { rec.stop(); return; }
-  err('pracErr'); speechSynthesis.cancel();
+  err('evErr'); speechSynthesis.cancel();
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) { return err('pracErr', 'No hay permiso para el micrófono. Habilitalo en el navegador y probá de nuevo.'); }
+  catch (e) { return err('evErr', 'No hay permiso para el micrófono. Habilitalo en el navegador o escribí la respuesta.'); }
   chunks = [];
   rec = new MediaRecorder(stream);
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-  rec.onstop = evaluar;
+  rec.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    $('mic').classList.remove('rec'); $('micTxt').textContent = 'Hablar';
+    $('micHint').textContent = 'Tocá, respondé y volvé a tocar.';
+    const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+    if (blob.size < 2000) return err('evErr', 'No se escuchó nada. Probá de nuevo, más cerca del teléfono.');
+    try { evaluate({ audio: await toWav(blob) }); } catch (e) { err('evErr', 'No se pudo procesar el audio. Probá escribiendo la respuesta.'); }
+  };
   rec.start();
   $('mic').classList.add('rec'); $('micTxt').textContent = 'Listo';
   $('micHint').textContent = 'Grabando... tocá cuando termines.';
-  setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 30000);
+  setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 40000);
+};
+$('enviar').onclick = () => {
+  const t = $('txt').value.trim();
+  if (!t) return err('evErr', 'Escribí la respuesta o respondé hablando.');
+  err('evErr'); evaluate({ text: t });
 };
 
 async function toWav(blob) {
@@ -306,68 +499,62 @@ async function toWav(blob) {
   return btoa(bin);
 }
 
-async function evaluar() {
-  stream && stream.getTracks().forEach(t => t.stop());
-  $('mic').classList.remove('rec'); $('micTxt').textContent = 'Responder';
-  $('micHint').textContent = 'Tocá, decí la respuesta en inglés y volvé a tocar.';
-  const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
-  if (blob.size < 2000) return err('pracErr', 'No se escuchó nada. Probá de nuevo, un poco más cerca del teléfono.');
-  $('mic').hidden = $('micHint').hidden = true;
-  $('res').innerHTML = '<p class="center mut"><span class="spin"></span>Escuchando la respuesta...</p>';
-  const it = act.questions[act.idx];
+async function evaluate(ans) {
+  const it = S.ex.items[S.ex.idx];
+  $('answer').hidden = true; $('noEntiendo').hidden = true;
+  $('evRes').innerHTML = '<div class="wait"><span class="spin"></span>Revisando la respuesta...</div>';
+  const english = S.ctx.lang === 'en';
+  let p = ctxText() + 'Exercise: "' + it.q + '". Expected answer: "' + it.a + '" (' + (it.why || '') + '). Equivalent correct answers also count. ';
+  p += ans.audio ? 'The student answered out loud in the attached audio. Transcribe exactly what they said, then evaluate. ' : 'The student typed: "' + ans.text + '". ';
+  p += 'Evaluate kindly and precisely for their level. Give specific feedback: what was right, what was wrong and why, and how to get it right. ' +
+    (english && ans.audio ? 'Also give one short pronunciation tip in Spanish. ' : '') +
+    'If the answer is silent, off-topic or "no sé", score 0 and encourage them to try or to tap "No entiendo el tema". ' +
+    'JSON: {"heard":"what the student said or typed","correct":true|false,"score":0-10,"feedback":"1-3 short sentences in Spanish speaking to the student with vos","answer":"the correct answer","explain":"short explanation of why, in Spanish","pronunciation":"tip or empty"}';
+  const parts = [{ text: p }];
+  if (ans.audio) parts.push({ inline_data: { mime_type: 'audio/wav', data: ans.audio } });
   try {
-    const wav = await toWav(blob);
-    const r = await gemini([
-      { text: 'You are a warm, encouraging English teacher for Virginia, a Spanish-speaking girl from Argentina (level: ' + LV[act.level] + '). ' +
-        'The question was: "' + it.q + '". A model answer: "' + it.a + '". Other correct answers are fine too. ' +
-        'Listen to her recorded answer. Transcribe exactly what she said, then judge meaning, grammar and pronunciation for her level. Be kind and specific. ' +
-        'Reply ONLY JSON: {"heard":"what she said, transcribed","score":integer 0-10,"feedback":"1-2 short encouraging sentences in Rioplatense Spanish speaking to her as vos","correction":"the best correct English answer based on what she meant","pronunciation":"one short pronunciation tip in Spanish, or empty","tip":"one short grammar or vocabulary tip in Spanish, or empty"}. ' +
-        'If the audio is silent or not in English, give score 0 and ask her kindly in Spanish to try again.' },
-      { inline_data: { mime_type: 'audio/wav', data: wav } }
-    ]);
-    mostrar(r);
+    const r = await gemini(parts);
+    const s = Math.max(0, Math.min(10, Math.round(+r.score || 0)));
+    const ok = s >= 7;
+    $('evRes').innerHTML = '<div class="res ' + (ok ? 'ok' : 'bad') + '">' +
+      '<div class="score">' + (ok ? '⭐ ' : '') + s + '/10</div>' +
+      (r.heard ? '<p class="mut">Tu respuesta: “' + esc(r.heard) + '”</p>' : '') +
+      (r.feedback ? '<p>' + esc(r.feedback) + '</p>' : '') +
+      (r.answer ? '<p><b>Respuesta correcta:</b> ' + esc(r.answer) + '</p>' : '') +
+      (r.explain ? '<p>' + esc(r.explain) + '</p>' : '') +
+      (r.pronunciation ? '<p class="mut">Pronunciación: ' + esc(r.pronunciation) + '</p>' : '') + '</div>';
+    S.ex.scores[S.ex.idx] = Math.max(S.ex.scores[S.ex.idx] || 0, s); save();
+    $('evNext').hidden = false; $('noEntiendo').hidden = false;
+    $('sig').textContent = S.ex.idx + 1 < S.ex.items.length ? 'Siguiente ➜' : 'Ver resultado ➜';
+    speak(r.feedback || '', 'es');
   } catch (e) {
-    $('res').innerHTML = ''; err('pracErr', e.message);
-    $('mic').hidden = $('micHint').hidden = false;
+    $('evRes').innerHTML = ''; err('evErr', e.message);
+    $('answer').hidden = false; $('noEntiendo').hidden = false;
   }
 }
+$('otraVez').onclick = () => { $('evRes').innerHTML = ''; $('txt').value = ''; $('evNext').hidden = true; $('answer').hidden = false; };
+$('sig').onclick = () => { speechSynthesis.cancel(); S.ex.idx++; save(); startEx(); };
 
-function mostrar(r) {
-  const s = Math.max(0, Math.min(10, Math.round(+r.score || 0)));
-  const ok = s >= 7;
-  $('res').innerHTML = '<div class="res ' + (ok ? 'ok' : 'bad') + '">' +
-    '<div class="score">' + (ok ? '⭐ ' : '') + s + '/10</div>' +
-    (r.heard ? '<p class="mut">Entendí: “' + esc(r.heard) + '”</p>' : '') +
-    (r.feedback ? '<p>' + esc(r.feedback) + '</p>' : '') +
-    (r.correction ? '<p><b>Así se dice:</b> ' + esc(r.correction) + '</p>' : '') +
-    (r.pronunciation ? '<p class="mut">Pronunciación: ' + esc(r.pronunciation) + '</p>' : '') +
-    (r.tip ? '<p class="mut">Tip: ' + esc(r.tip) + '</p>' : '') + '</div>';
-  act.scores[act.idx] = Math.max(act.scores[act.idx] || 0, s); save();
-  $('repetir').hidden = false; $('sig').hidden = false;
-  $('sig').textContent = act.idx + 1 < act.questions.length ? 'Siguiente ➜' : 'Ver resultado ➜';
-  if (r.correction) speak(r.correction);
-}
-$('repetir').onclick = () => { $('res').innerHTML = ''; $('repetir').hidden = $('sig').hidden = true; $('mic').hidden = $('micHint').hidden = false; };
-$('sig').onclick = () => { act.idx++; save(); startQ(); };
-
+/* ---------- Final ---------- */
 function finish() {
-  show('fin');
-  const sc = act.scores.filter(x => x != null), sum = sc.reduce((a, b) => a + b, 0);
-  const prom = sc.length ? Math.round(sum / sc.length * 10) / 10 : 0;
+  show('fin'); err('finErr');
+  const sc = S.ex.scores.filter(x => x != null);
+  const prom = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length * 10) / 10 : 0;
   $('total').textContent = 'Promedio: ' + prom + ' / 10';
-  $('finTxt').textContent = prom >= 8 ? '¡Excelente, Virginia!' : prom >= 6 ? '¡Muy bien! Seguí practicando.' : '¡Buen intento! Probemos otra vez.';
-  speak(prom >= 8 ? 'Excellent work, Virginia!' : 'Good job, Virginia!');
+  const msg = prom >= 8 ? '¡Excelente' : prom >= 6 ? '¡Muy bien' : '¡Buen intento';
+  $('finTxt').textContent = msg + (S.name ? ', ' + S.name : '') + '! ' + (prom < 6 ? 'Te conviene repasar la explicación y volver a intentar.' : 'Seguí así.');
+  speak($('finTxt').textContent, 'es');
 }
+$('mas').onclick = async () => {
+  busy($('mas'), true, 'Armando más ejercicios...'); err('finErr');
+  try { await makeExercises(S.ex.items.map(x => x.q)); startEx(); } catch (e) { err('finErr', e.message); }
+  finally { busy($('mas'), false); }
+};
+$('finClase').onclick = () => openLesson({ from: 'fin' });
+$('nuevo').onclick = () => { store.del('estado'); S = null; imgs = []; $('tema').value = ''; goHome(); };
 
-/* ---------- Inicio ---------- */
-function initSetup() {
-  show('setup');
-  $('modelo').textContent = store.get('gmodel') || 'automático';
-  let a = null; try { a = JSON.parse(store.get('act')); } catch (e) {}
-  $('retomar').hidden = !(a && a.idx < a.questions.length);
-}
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
-store.get('gkey') ? initSetup() : show('cfg');
+store.get('gkey') ? goHome() : show('cfg');
 }
 </script>
 </body>
