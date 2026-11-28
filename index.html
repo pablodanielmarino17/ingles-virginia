@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f5fbf">
+<title>Inglés con Virginia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7ff;--card:#fff;--ink:#16223a;--mut:#5b6b88;--pri:#1f5fbf;--acc:#ff8a3d;--ok:#1f9d63;--bad:#d64545;--line:#d9e2f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+header{background:var(--pri);color:#fff;padding:18px 16px 22px}
+header h1{font:600 28px/1.1 Fredoka,sans-serif;margin:0;max-width:640px;margin-inline:auto}
+header p{margin:4px auto 0;max-width:640px;opacity:.85;font-size:15px}
+main{max-width:640px;margin:-10px auto 0;padding:0 14px 40px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(20,40,90,.08)}
+h2{font:600 20px/1.2 Fredoka,sans-serif;margin:0 0 10px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input[type=text],input[type=password],select{width:100%;font:16px Nunito,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid #9dbcf0;outline-offset:1px}
+button{font:700 17px Nunito,sans-serif;border:0;border-radius:14px;padding:13px 18px;min-height:48px;background:var(--pri);color:#fff;cursor:pointer}
+button.sec{background:#e6edf9;color:var(--pri)}
+button.wide{width:100%;margin-top:16px}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.mut{color:var(--mut);font-size:14px}
+.foto{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:14px;min-height:120px;cursor:pointer;color:var(--mut);text-align:center;padding:10px;overflow:hidden}
+.foto img{max-width:100%;max-height:260px;border-radius:10px}
+.q{font:600 26px/1.25 Fredoka,sans-serif;margin:6px 0 14px;color:var(--ink)}
+.prog{display:flex;gap:5px;margin-bottom:10px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog i.d{background:var(--ok)}.prog i.c{background:var(--acc)}
+.mic{display:block;margin:10px auto 6px;width:132px;height:132px;border-radius:50%;background:var(--acc);font-size:17px;box-shadow:0 6px 18px rgba(255,138,61,.4)}
+.mic.rec{background:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.mic.rec{animation:none}}
+.mic svg{width:46px;height:46px;display:block;margin:0 auto 4px}
+.center{text-align:center}
+.res{border-radius:14px;padding:14px;margin-top:14px;background:#f1f6ff;border-left:6px solid var(--pri)}
+.res.ok{border-color:var(--ok);background:#eefaf4}.res.bad{border-color:var(--acc);background:#fff5ee}
+.score{font:600 22px Fredoka,sans-serif}
+.res p{margin:6px 0}
+.err{background:#fdecec;color:#8a1f1f;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:15px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+details summary{cursor:pointer;font-weight:700;color:var(--pri)}
+a{color:var(--pri)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Inglés con Virginia</h1>
+  <p>Foto de la carpeta, preguntas en voz alta y corrección al instante.</p>
+</header>
+<main>
+
+<!-- CONFIGURACIÓN DE LA CLAVE -->
+<section class="card" id="cfg">
+  <h2>Primera vez: clave de Gemini</h2>
+  <p class="mut">Se pega una sola vez y queda guardada en este teléfono. Es gratis: se saca en <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> con una cuenta de Google.</p>
+  <label for="key">Clave de API</label>
+  <input type="password" id="key" placeholder="AIza..." autocomplete="off">
+  <button class="wide" id="saveKey">Guardar clave</button>
+  <div id="cfgErr" class="err" hidden></div>
+</section>
+
+<!-- CREAR ACTIVIDAD -->
+<section class="card" id="setup" hidden>
+  <h2>Nueva actividad</h2>
+  <label>Foto de la carpeta</label>
+  <div class="foto" id="fotoBox" role="button" tabindex="0">Tocá para sacar o elegir una foto</div>
+  <input type="file" id="foto" accept="image/*" capture="environment" hidden>
+  <div class="row">
+    <div><label for="tema">Tema (opcional)</label><input type="text" id="tema" placeholder="Ej: animals, my family"></div>
+  </div>
+  <div class="row">
+    <div><label for="cant">Preguntas</label>
+      <select id="cant"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></div>
+    <div><label for="nivel">Nivel</label>
+      <select id="nivel"><option value="beginner">Inicial</option><option value="elementary" selected>Básico</option><option value="intermediate">Intermedio</option></select></div>
+  </div>
+  <button class="wide" id="crear">Crear actividad</button>
+  <button class="wide sec" id="retomar" hidden>Seguir la actividad anterior</button>
+  <div id="setErr" class="err" hidden></div>
+  <details style="margin-top:16px"><summary>Ajustes</summary>
+    <p class="mut">Modelo en uso: <span id="modelo">automático</span>.</p>
+    <button class="sec" id="borrarKey">Cambiar la clave de Gemini</button>
+  </details>
+</section>
+
+<!-- PRÁCTICA -->
+<section class="card" id="prac" hidden>
+  <div class="prog" id="prog"></div>
+  <p class="mut" id="tit"></p>
+  <div class="q" id="q"></div>
+  <div class="row"><button class="sec" id="oir">🔊 Escuchar otra vez</button></div>
+  <button class="mic" id="mic" aria-label="Grabar respuesta">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
+    <span id="micTxt">Responder</span>
+  </button>
+  <p class="center mut" id="micHint">Tocá, decí la respuesta en inglés y volvé a tocar.</p>
+  <div id="res"></div>
+  <div id="pracErr" class="err" hidden></div>
+  <div class="row" style="margin-top:14px">
+    <button class="sec" id="repetir" hidden>Intentar de nuevo</button>
+    <button id="sig" hidden>Siguiente ➜</button>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="card center" id="fin" hidden>
+  <h2>¡Terminaste! 🎉</h2>
+  <p class="score" id="total"></p>
+  <p id="finTxt"></p>
+  <button class="wide" id="mas">Más preguntas del mismo tema</button>
+  <button class="wide sec" id="nueva">Nueva actividad con otra foto</button>
+  <div id="finErr" class="err" hidden></div>
+</section>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite'];
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let img = null;        // {mime, data} de la foto
+let act = null;        // {title, topic, level, questions:[{q,a}], idx, scores:[]}
+let rec = null, chunks = [], stream = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id) { for (const s of ['cfg','setup','prac','fin']) $(s).hidden = s !== id; window.scrollTo(0, 0); }
+function err(id, msg) { const e = $(id); e.textContent = msg || ''; e.hidden = !msg; }
+function busy(btn, on, txt) {
+  if (on) { btn.dataset.t = btn.innerHTML; btn.innerHTML = '<span class="spin"></span>' + txt; btn.disabled = true; }
+  else { if (btn.dataset.t) btn.innerHTML = btn.dataset.t; btn.disabled = false; }
+}
+function save() { store.set('act', JSON.stringify(act)); }
+
+/* ---------- Voz ---------- */
+function speak(text, lang) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang || 'en-US'; u.rate = 0.88;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(u.lang.slice(0, 2)));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ---------- Gemini ---------- */
+async function gemini(parts) {
+  const key = store.get('gkey');
+  const order = store.get('gmodel') ? [store.get('gmodel'), ...MODELS.filter(m => m !== store.get('gmodel'))] : MODELS;
+  let last = 'Error desconocido';
+  for (const m of order) {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.6 } })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) {
+      store.set('gmodel', m); $('modelo').textContent = m;
+      const t = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+      return parseJSON(t);
+    }
+    const msg = j.error?.message || ('HTTP ' + r.status);
+    if (r.status === 400 && /api key/i.test(msg)) throw new Error('La clave de Gemini no es válida. Revisala en Ajustes.');
+    if (r.status === 403) throw new Error('La clave no tiene permiso para Gemini. Sacá una nueva en AI Studio.');
+    if (r.status === 429) { last = 'Se llegó al límite gratuito por un rato. Esperá un minuto y probá de nuevo.'; continue; }
+    if (r.status === 404 || r.status === 400) { last = msg; continue; }
+    last = msg;
+  }
+  throw new Error(last);
+}
+function parseJSON(t) {
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0) throw new Error('La IA no devolvió una respuesta válida. Probá de nuevo.');
+  return JSON.parse(t.slice(a, b + 1));
+}
+
+/* ---------- Clave ---------- */
+$('saveKey').onclick = async () => {
+  const k = $('key').value.trim();
+  if (!k) return err('cfgErr', 'Pegá la clave primero.');
+  store.set('gkey', k); err('cfgErr');
+  busy($('saveKey'), true, 'Probando la clave...');
+  try { await gemini([{ text: 'Reply with JSON {"ok":true}' }]); $('key').value = ''; initSetup(); }
+  catch (e) { store.del('gkey'); err('cfgErr', e.message); }
+  finally { busy($('saveKey'), false); }
+};
+$('borrarKey').onclick = () => { store.del('gkey'); store.del('gmodel'); show('cfg'); };
+
+/* ---------- Foto ---------- */
+$('fotoBox').onclick = () => $('foto').click();
+$('fotoBox').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') $('foto').click(); };
+$('foto').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f);
+  const im = new Image();
+  im.onload = () => {
+    const s = Math.min(1, 1600 / Math.max(im.width, im.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const d = c.toDataURL('image/jpeg', 0.85);
+    img = { mime: 'image/jpeg', data: d.split(',')[1] };
+    $('fotoBox').innerHTML = '<img alt="Foto de la carpeta" src="' + d + '">';
+    URL.revokeObjectURL(url);
+  };
+  im.src = url;
+};
+
+/* ---------- Crear actividad ---------- */
+const LV = { beginner: 'beginner (very simple words, age 7-9)', elementary: 'elementary (A1-A2, primary school)', intermediate: 'intermediate (A2-B1)' };
+async function crear(prev) {
+  const tema = prev ? prev.topic : $('tema').value.trim();
+  const level = prev ? prev.level : $('nivel').value;
+  const n = prev ? prev.questions.length : +$('cant').value;
+  if (!prev && !img && !tema) throw new Error('Sacá una foto de la carpeta o escribí un tema.');
+  let p = 'You are a warm English teacher for a Spanish-speaking girl from Argentina called Virginia. ';
+  p += prev ? 'Earlier questions were: ' + prev.questions.map(x => x.q).join(' | ') + '. Make ' + n + ' NEW different questions on the same topic and vocabulary. '
+            : (img ? 'Look at the attached photo of her school English folder. Find the topic, vocabulary and grammar she is studying and base the activity on it. ' : '') +
+              (tema ? 'Topic: ' + tema + '. ' : '') + 'Make ' + n + ' questions. ';
+  p += 'Level: ' + LV[level] + '. Each question must be answered OUT LOUD in one short sentence (no multiple choice, no writing, no pointing at pictures). Mix question types: personal questions, "say it in English" prompts written in Spanish, completing a sentence, using a word from the folder. ' +
+       'Write each "q" so it can be read aloud. ' +
+       'Reply ONLY JSON: {"title":"short activity title in Spanish","topic":"topic in English","questions":[{"q":"the question","a":"one correct model answer in English"}]}';
+  const parts = [{ text: p }];
+  if (!prev && img) parts.push({ inline_data: { mime_type: img.mime, data: img.data } });
+  const r = await gemini(parts);
+  if (!Array.isArray(r.questions) || !r.questions.length) throw new Error('No se pudieron armar preguntas. Probá con una foto más clara.');
+  act = { title: r.title || 'Actividad', topic: r.topic || tema, level, questions: r.questions, idx: 0, scores: [] };
+  save(); startQ();
+}
+$('crear').onclick = async () => {
+  err('setErr'); busy($('crear'), true, 'Armando la actividad...');
+  try { await crear(); } catch (e) { err('setErr', e.message); } finally { busy($('crear'), false); }
+};
+$('retomar').onclick = () => { try { act = JSON.parse(store.get('act')); startQ(); } catch (e) { err('setErr', 'No se pudo recuperar.'); } };
+$('mas').onclick = async () => {
+  err('finErr'); busy($('mas'), true, 'Armando más preguntas...');
+  try { await crear(act); } catch (e) { err('finErr', e.message); } finally { busy($('mas'), false); }
+};
+$('nueva').onclick = () => { store.del('act'); act = null; img = null; $('fotoBox').textContent = 'Tocá para sacar o elegir una foto'; $('tema').value = ''; initSetup(); };
+
+/* ---------- Práctica ---------- */
+function startQ() {
+  if (act.idx >= act.questions.length) return finish();
+  show('prac');
+  $('tit').textContent = act.title + ' · pregunta ' + (act.idx + 1) + ' de ' + act.questions.length;
+  $('prog').innerHTML = act.questions.map((_, i) => '<i class="' + (i < act.idx ? 'd' : i === act.idx ? 'c' : '') + '"></i>').join('');
+  $('q').textContent = act.questions[act.idx].q;
+  $('res').innerHTML = ''; err('pracErr');
+  $('sig').hidden = $('repetir').hidden = true;
+  $('mic').hidden = $('micHint').hidden = false;
+  speak(act.questions[act.idx].q);
+}
+$('oir').onclick = () => speak(act.questions[act.idx].q);
+
+$('mic').onclick = async () => {
+  if (rec && rec.state === 'recording') { rec.stop(); return; }
+  err('pracErr'); speechSynthesis.cancel();
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { return err('pracErr', 'No hay permiso para el micrófono. Habilitalo en el navegador y probá de nuevo.'); }
+  chunks = [];
+  rec = new MediaRecorder(stream);
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = evaluar;
+  rec.start();
+  $('mic').classList.add('rec'); $('micTxt').textContent = 'Listo';
+  $('micHint').textContent = 'Grabando... tocá cuando termines.';
+  setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 30000);
+};
+
+async function toWav(blob) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+  const rate = 16000, len = Math.ceil(buf.duration * rate);
+  const off = new OfflineAudioContext(1, len, rate);
+  const src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start();
+  const d = (await off.startRendering()).getChannelData(0);
+  ctx.close();
+  const v = new DataView(new ArrayBuffer(44 + d.length * 2));
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + d.length * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, d.length * 2, true);
+  for (let i = 0; i < d.length; i++) { const s = Math.max(-1, Math.min(1, d[i])); v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+  const bytes = new Uint8Array(v.buffer); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+async function evaluar() {
+  stream && stream.getTracks().forEach(t => t.stop());
+  $('mic').classList.remove('rec'); $('micTxt').textContent = 'Responder';
+  $('micHint').textContent = 'Tocá, decí la respuesta en inglés y volvé a tocar.';
+  const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+  if (blob.size < 2000) return err('pracErr', 'No se escuchó nada. Probá de nuevo, un poco más cerca del teléfono.');
+  $('mic').hidden = $('micHint').hidden = true;
+  $('res').innerHTML = '<p class="center mut"><span class="spin"></span>Escuchando la respuesta...</p>';
+  const it = act.questions[act.idx];
+  try {
+    const wav = await toWav(blob);
+    const r = await gemini([
+      { text: 'You are a warm, encouraging English teacher for Virginia, a Spanish-speaking girl from Argentina (level: ' + LV[act.level] + '). ' +
+        'The question was: "' + it.q + '". A model answer: "' + it.a + '". Other correct answers are fine too. ' +
+        'Listen to her recorded answer. Transcribe exactly what she said, then judge meaning, grammar and pronunciation for her level. Be kind and specific. ' +
+        'Reply ONLY JSON: {"heard":"what she said, transcribed","score":integer 0-10,"feedback":"1-2 short encouraging sentences in Rioplatense Spanish speaking to her as vos","correction":"the best correct English answer based on what she meant","pronunciation":"one short pronunciation tip in Spanish, or empty","tip":"one short grammar or vocabulary tip in Spanish, or empty"}. ' +
+        'If the audio is silent or not in English, give score 0 and ask her kindly in Spanish to try again.' },
+      { inline_data: { mime_type: 'audio/wav', data: wav } }
+    ]);
+    mostrar(r);
+  } catch (e) {
+    $('res').innerHTML = ''; err('pracErr', e.message);
+    $('mic').hidden = $('micHint').hidden = false;
+  }
+}
+
+function mostrar(r) {
+  const s = Math.max(0, Math.min(10, Math.round(+r.score || 0)));
+  const ok = s >= 7;
+  $('res').innerHTML = '<div class="res ' + (ok ? 'ok' : 'bad') + '">' +
+    '<div class="score">' + (ok ? '⭐ ' : '') + s + '/10</div>' +
+    (r.heard ? '<p class="mut">Entendí: “' + esc(r.heard) + '”</p>' : '') +
+    (r.feedback ? '<p>' + esc(r.feedback) + '</p>' : '') +
+    (r.correction ? '<p><b>Así se dice:</b> ' + esc(r.correction) + '</p>' : '') +
+    (r.pronunciation ? '<p class="mut">Pronunciación: ' + esc(r.pronunciation) + '</p>' : '') +
+    (r.tip ? '<p class="mut">Tip: ' + esc(r.tip) + '</p>' : '') + '</div>';
+  act.scores[act.idx] = Math.max(act.scores[act.idx] || 0, s); save();
+  $('repetir').hidden = false; $('sig').hidden = false;
+  $('sig').textContent = act.idx + 1 < act.questions.length ? 'Siguiente ➜' : 'Ver resultado ➜';
+  if (r.correction) speak(r.correction);
+}
+$('repetir').onclick = () => { $('res').innerHTML = ''; $('repetir').hidden = $('sig').hidden = true; $('mic').hidden = $('micHint').hidden = false; };
+$('sig').onclick = () => { act.idx++; save(); startQ(); };
+
+function finish() {
+  show('fin');
+  const sc = act.scores.filter(x => x != null), sum = sc.reduce((a, b) => a + b, 0);
+  const prom = sc.length ? Math.round(sum / sc.length * 10) / 10 : 0;
+  $('total').textContent = 'Promedio: ' + prom + ' / 10';
+  $('finTxt').textContent = prom >= 8 ? '¡Excelente, Virginia!' : prom >= 6 ? '¡Muy bien! Seguí practicando.' : '¡Buen intento! Probemos otra vez.';
+  speak(prom >= 8 ? 'Excellent work, Virginia!' : 'Good job, Virginia!');
+}
+
+/* ---------- Inicio ---------- */
+function initSetup() {
+  show('setup');
+  $('modelo').textContent = store.get('gmodel') || 'automático';
+  let a = null; try { a = JSON.parse(store.get('act')); } catch (e) {}
+  $('retomar').hidden = !(a && a.idx < a.questions.length);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+store.get('gkey') ? initSetup() : show('cfg');
+}
+</script>
+</body>
+</html>
