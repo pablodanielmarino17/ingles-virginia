@@ -72,8 +72,13 @@ a{color:var(--pri)}
 <section class="card" id="setup" hidden>
   <h2>Nueva actividad</h2>
   <label>Foto de la carpeta (opcional)</label>
-  <div class="foto" id="fotoBox" role="button" tabindex="0">Tocá para sacar o elegir una foto</div>
+  <div class="foto" id="fotoBox">Todavía no hay foto</div>
+  <div class="row" style="margin-top:10px">
+    <button class="sec" id="btnCam">📷 Sacar foto</button>
+    <button class="sec" id="btnGal">🖼️ Elegir de la galería</button>
+  </div>
   <input type="file" id="foto" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fotoGal" accept="image/*" hidden>
   <label for="tema">Temas de la actividad</label>
   <textarea id="tema" rows="3" placeholder="Escribí uno o varios temas. Ej: animals, verb to be, my family, the time"></textarea>
   <p class="mut">Podés usar la foto, los temas o las dos cosas juntas.</p>
@@ -201,9 +206,9 @@ $('saveKey').onclick = async () => {
 $('borrarKey').onclick = () => { store.del('gkey'); store.del('gmodel'); show('cfg'); };
 
 /* ---------- Foto ---------- */
-$('fotoBox').onclick = () => $('foto').click();
-$('fotoBox').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') $('foto').click(); };
-$('foto').onchange = async e => {
+$('btnCam').onclick = () => $('foto').click();
+$('btnGal').onclick = () => $('fotoGal').click();
+$('foto').onchange = $('fotoGal').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   const url = URL.createObjectURL(f);
   const im = new Image();
@@ -250,7 +255,7 @@ $('mas').onclick = async () => {
   err('finErr'); busy($('mas'), true, 'Armando más preguntas...');
   try { await crear(act); } catch (e) { err('finErr', e.message); } finally { busy($('mas'), false); }
 };
-$('nueva').onclick = () => { store.del('act'); act = null; img = null; $('fotoBox').textContent = 'Tocá para sacar o elegir una foto'; $('tema').value = ''; initSetup(); };
+$('nueva').onclick = () => { store.del('act'); act = null; img = null; $('fotoBox').textContent = 'Todavía no hay foto'; $('tema').value = ''; initSetup(); };
 
 /* ---------- Práctica ---------- */
 function startQ() {
