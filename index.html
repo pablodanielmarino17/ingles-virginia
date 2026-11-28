@@ -219,7 +219,7 @@ async function gemini(parts) {
   const key = store.get('gkey');
   const pref = store.get('gmodel');
   const order = pref ? [pref, ...MODELS.filter(m => m !== pref)] : MODELS;
-  let last = 'Error desconocido';
+  let last = 'Error desconocido', badTries = 0;
   for (const m of order) {
     let r, j;
     const ctl = new AbortController();
@@ -244,7 +244,8 @@ async function gemini(parts) {
     if (r.ok) {
       store.set('gmodel', m); $('modelo').textContent = m;
       const t = j.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('') || '';
-      return parseJSON(t);
+      try { return parseJSON(t); }
+      catch (e) { badTries++; last = 'La respuesta de la IA vino con un error. Probá de nuevo.'; if (badTries < 3) continue; throw new Error(last); }
     }
     const msg = j.error?.message || ('HTTP ' + r.status);
     if (/api key not valid|API_KEY_INVALID/i.test(msg)) throw new Error('La clave de Gemini no es válida. Cambiala en Ajustes.');
@@ -258,8 +259,28 @@ async function gemini(parts) {
 }
 function parseJSON(t) {
   const a = t.indexOf('{'), b = t.lastIndexOf('}');
-  if (a < 0) throw new Error('La respuesta de la IA vino incompleta. Probá de nuevo.');
-  return JSON.parse(t.slice(a, b + 1));
+  if (a < 0 || b < a) throw new Error('BADJSON');
+  const x = t.slice(a, b + 1);
+  try { return JSON.parse(x); } catch (e) {}
+  // Repara el texto: barras invertidas inválidas y saltos de línea dentro de las comillas
+  let o = '', inStr = false;
+  for (let i = 0; i < x.length; i++) {
+    const c = x[i];
+    if (!inStr) { if (c === '"') inStr = true; o += c; continue; }
+    if (c === '"') { inStr = false; o += c; continue; }
+    if (c === '\\') {
+      const n = x[i + 1];
+      if (n === 'u' && /^[0-9a-fA-F]{4}$/.test(x.substr(i + 2, 4))) { o += x.substr(i, 6); i += 5; continue; }
+      if (n !== undefined && '"\\/bfnrt'.includes(n)) { o += c + n; i++; continue; }
+      o += '\\\\'; continue;
+    }
+    if (c === '\n') { o += '\\n'; continue; }
+    if (c === '\r') continue;
+    if (c === '\t') { o += '\\t'; continue; }
+    if (c < ' ') { o += ' '; continue; }
+    o += c;
+  }
+  try { return JSON.parse(o); } catch (e) { throw new Error('BADJSON'); }
 }
 const photoParts = () => imgs.map(i => ({ inline_data: { mime_type: i.mime, data: i.data } }));
 function ctxText() {
