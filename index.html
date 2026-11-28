@@ -31,6 +31,10 @@ button:disabled{opacity:.55;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .row>*{flex:1 1 150px}
 .mut{color:var(--mut);font-size:14px}
+.clr{position:relative}.clr input,.clr textarea{padding-right:46px}
+.x{position:absolute;top:6px;right:6px;min-height:0;width:34px;height:34px;padding:0;border-radius:50%;background:var(--soft);color:var(--mut);font-size:16px}
+.lblrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.lblrow label{margin-bottom:6px}
+.lnk{background:none;color:var(--bad);min-height:36px;padding:4px 6px;font-size:15px}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .thumbs div{position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;background:var(--soft)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -67,7 +71,7 @@ a{color:var(--pri)}
 </style>
 </head>
 <body>
-<header><div class="in"><h1>Aprendo en casa</h1><button id="inicio" hidden>Inicio</button></div></header>
+<header><div class="in"><h1>Aprendo en casa</h1><button id="mute" aria-label="Silenciar la voz en esta pantalla">🔊</button><button id="inicio" hidden>Inicio</button></div></header>
 <main>
 
 <!-- CLAVE -->
@@ -84,10 +88,10 @@ a{color:var(--pri)}
 <section class="card" id="home" hidden>
   <h2>¿Qué estudiamos hoy?</h2>
   <label for="nombre">¿Quién estudia?</label>
-  <input type="text" id="nombre" list="nombres" placeholder="Nombre" autocomplete="off">
+  <div class="clr"><input type="text" id="nombre" list="nombres" placeholder="Nombre" autocomplete="off"><button class="x" id="xNombre" aria-label="Borrar el nombre" hidden>✕</button></div>
   <datalist id="nombres"></datalist>
 
-  <label>Fotos de la carpeta o del libro</label>
+  <div class="lblrow"><label>Fotos de la carpeta o del libro</label><button class="lnk" id="xFotos" hidden>✕ Quitar todas</button></div>
   <div id="thumbs" class="thumbs"></div>
   <div class="row">
     <button class="sec" id="btnCam">📷 Sacar foto</button>
@@ -97,7 +101,7 @@ a{color:var(--pri)}
   <input type="file" id="fGal" accept="image/*" multiple hidden>
 
   <label for="tema">Tema o consigna</label>
-  <textarea id="tema" rows="3" placeholder="Ej: fracciones equivalentes; verb to be; las partes de la planta; lo que pidió la maestra"></textarea>
+  <div class="clr"><textarea id="tema" rows="3" placeholder="Ej: fracciones equivalentes; verb to be; las partes de la planta; lo que pidió la maestra"></textarea><button class="x" id="xTema" aria-label="Borrar el tema" hidden>✕</button></div>
   <p class="mut">Podés usar fotos, texto o las dos cosas.</p>
 
   <button class="wide" id="analizar">Ver de qué se trata</button>
@@ -203,7 +207,15 @@ function placeAnswer(slot, errId, handler) {
 function stashAnswer() { $('holder').appendChild($('answer')); }
 
 function save() { if (S) store.set('estado', JSON.stringify(S)); }
+let screen = 'cfg';
+function mutedMap() { try { return JSON.parse(store.get('mudo')) || {}; } catch (e) { return {}; } }
+function drawMute() {
+  const m = !!mutedMap()[screen];
+  $('mute').textContent = m ? '🔇' : '🔊';
+  $('mute').setAttribute('aria-label', m ? 'Activar la voz en esta pantalla' : 'Silenciar la voz en esta pantalla');
+}
 function show(id) {
+  screen = id; drawMute();
   for (const s of ['cfg','home','plan','clase','eval','fin']) $(s).hidden = s !== id;
   $('inicio').hidden = id === 'cfg' || id === 'home';
   window.scrollTo(0, 0);
@@ -217,9 +229,10 @@ function tags(ctx) { return ctx ? '<span class="tag">' + esc(ctx.subject) + '</s
 const nombre = () => (S && S.name) || 'el alumno';
 
 /* ---------- Voz ---------- */
-function speak(text, lang) {
+function speak(text, lang, force) {
   try {
     speechSynthesis.cancel();
+    if (!force && mutedMap()[screen]) return;
     const l = lang === 'en' ? 'en-US' : lang === 'es' || !lang ? 'es-AR' : lang;
     const u = new SpeechSynthesisUtterance(String(text));
     u.lang = l; u.rate = l.startsWith('en') ? 0.88 : 1;
@@ -310,6 +323,23 @@ function ctxText() {
     'Notes about the student\'s school material: ' + c.summary + (c.request ? ' What the family wrote: ' + c.request : '') + '. ';
 }
 
+$('mute').onclick = () => {
+  const m = mutedMap(); m[screen] = !m[screen]; store.set('mudo', JSON.stringify(m));
+  if (m[screen]) speechSynthesis.cancel();
+  drawMute();
+};
+function syncX() {
+  $('xNombre').hidden = !$('nombre').value; $('xTema').hidden = !$('tema').value; $('xFotos').hidden = imgs.length < 2;
+}
+$('nombre').oninput = $('tema').oninput = syncX;
+$('xNombre').onclick = () => {
+  const n = $('nombre').value.trim(); $('nombre').value = ''; syncX(); $('nombre').focus();
+  let names = []; try { names = JSON.parse(store.get('nombres')) || []; } catch (e) {}
+  store.set('nombres', JSON.stringify(names.filter(x => x !== n))); store.set('ultimo', '');
+};
+$('xTema').onclick = () => { $('tema').value = ''; syncX(); $('tema').focus(); };
+$('xFotos').onclick = () => { imgs = []; drawThumbs(); };
+
 /* ---------- Clave ---------- */
 $('saveKey').onclick = async () => {
   const k = $('key').value.trim();
@@ -353,6 +383,7 @@ function drawThumbs() {
     ? imgs.map((i, n) => '<div><img alt="Foto ' + (n + 1) + '" src="' + i.src + '"><button data-n="' + n + '" aria-label="Quitar foto">✕</button></div>').join('')
     : '<span class="empty" style="flex:1">Sin fotos todavía</span>';
   for (const b of $('thumbs').querySelectorAll('button')) b.onclick = () => { imgs.splice(+b.dataset.n, 1); drawThumbs(); };
+  syncX();
 }
 
 /* ---------- Inicio ---------- */
@@ -361,11 +392,12 @@ function goHome() {
   $('modelo').textContent = store.get('gmodel') || 'automático';
   let names = []; try { names = JSON.parse(store.get('nombres')) || []; } catch (e) {}
   $('nombres').innerHTML = names.map(n => '<option value="' + esc(n) + '">').join('');
-  if (!$('nombre').value) $('nombre').value = names[0] || '';
+  if (!$('nombre').value && store.get('ultimo') !== '') $('nombre').value = names[0] || '';
   let old = null; try { old = JSON.parse(store.get('estado')); } catch (e) {}
+  if (old && old.finished) { store.del('estado'); old = null; S = null; imgs = []; $('tema').value = ''; }
   $('seguir').hidden = !(old && old.ctx);
   if (old && old.ctx) $('seguir').textContent = 'Seguir con lo anterior: ' + old.ctx.topic;
-  drawThumbs();
+  drawThumbs(); syncX();
 }
 $('inicio').onclick = () => { speechSynthesis.cancel(); stopRec(); goHome(); };
 $('seguir').onclick = () => {
@@ -380,7 +412,7 @@ $('analizar').onclick = async () => {
   if (!imgs.length && !req) return err('homeErr', 'Subí al menos una foto o escribí el tema.');
   if (name) {
     let names = []; try { names = JSON.parse(store.get('nombres')) || []; } catch (e) {}
-    store.set('nombres', JSON.stringify([name, ...names.filter(n => n !== name)].slice(0, 6)));
+    store.set('nombres', JSON.stringify([name, ...names.filter(n => n !== name)].slice(0, 6))); store.set('ultimo', name);
   }
   busy($('analizar'), true, 'Mirando el material...');
   try {
@@ -434,6 +466,7 @@ function safeSvg(s) {
 }
 
 async function openLesson(o) {
+  if (S.finished) { S.finished = false; save(); }
   // o: {from:'plan'|'ex'|'fin', focus?:string, restart?:bool}
   show('clase'); err('claseErr');
   $('claseTags').innerHTML = tags(S.ctx);
@@ -475,7 +508,7 @@ function drawStep() {
     (svg ? '<div class="visual"><img alt="Dibujo que muestra la idea" src="' + svg + '" onerror="this.parentNode.remove()"></div>' : '') +
     '<div class="step" style="border-color:var(--acc)"><h3>Tu turno</h3><p class="big" style="font-size:20px">' + esc(st.question) + '</p>' +
     '<div class="row"><button class="sec" id="lOir">🔊 Escuchar</button></div></div>';
-  $('lOir').onclick = () => speak(st.explain + (st.example ? '. Por ejemplo: ' + st.example : '') + '. Ahora te pregunto: ' + st.question, 'es');
+  $('lOir').onclick = () => speak(st.explain + (st.example ? '. Por ejemplo: ' + st.example : '') + '. Ahora te pregunto: ' + st.question, 'es', true);
   placeAnswer('lSlot', 'claseErr', answerStep);
   $('lBtns').hidden = false; $('lNext').hidden = true; $('noEntendi').hidden = false;
   $('lVolver').hidden = L.from !== 'ex';
@@ -579,7 +612,7 @@ async function makeExercises(prev) {
     'JSON: {"items":[{"q":"the exercise, clear and complete","lang":"es|en","a":"correct answer","why":"one-line reason in Spanish"}]}';
   const r = await gemini([{ text: p }, ...(!prev && imgs.length ? photoParts() : [])]);
   if (!Array.isArray(r.items) || !r.items.length) throw new Error('No se pudieron armar los ejercicios. Probá de nuevo.');
-  S.ex = { items: r.items.slice(0, 5), idx: 0, scores: [] };
+  S.ex = { items: r.items.slice(0, 5), idx: 0, scores: [] }; S.finished = false;
   save();
 }
 function startEx() {
@@ -594,7 +627,7 @@ function startEx() {
   placeAnswer('evSlot', 'evErr', evaluate); $('evNext').hidden = true; $('noEntiendo').hidden = false;
   speak(it.q, it.lang);
 }
-$('evOir').onclick = () => { const it = S.ex.items[S.ex.idx]; speak(it.q, it.lang); };
+$('evOir').onclick = () => { const it = S.ex.items[S.ex.idx]; speak(it.q, it.lang, true); };
 $('noEntiendo').onclick = () => { stopRec(); openLesson({ from: 'ex', focus: S.ex.items[S.ex.idx].q }); };
 
 function stopRec() {
@@ -689,6 +722,7 @@ $('sig').onclick = () => { speechSynthesis.cancel(); S.ex.idx++; save(); startEx
 /* ---------- Final ---------- */
 function finish() {
   show('fin'); err('finErr');
+  S.finished = true; save();
   const sc = S.ex.scores.filter(x => x != null);
   const prom = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length * 10) / 10 : 0;
   $('total').textContent = 'Promedio: ' + prom + ' / 10';
